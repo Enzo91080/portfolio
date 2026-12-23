@@ -1,0 +1,26 @@
+# STATE
+
+**Phase actuelle:** Implementation — lots 0–1/8 terminés
+
+**Phases terminées:**
+
+- Discovery — refonte DA d'un portfolio existant, contenu conservé (`brief.md`)
+- Product & MVP — coque IDE + mêmes sections ; palette de commandes et terminal reportés (`product-spec.md`)
+- UX — sitemap en fichiers, coque desktop/tablette/mobile, parcours en historique git (`ux.md`)
+- Design — maquettes IDE validées (checkpoint C) dans https://claude.ai/artifact/UyuB1tdoNqgsYqXqRGoxam (`design.md`)
+- Backlog — 9 lots ordonnés (`backlog.md`)
+- Lot 1 — polices + tokens IDE (alias transitoires jusqu'au lot 6)
+- Lot 0 — branche `feat/ide-redesign`, base lint/typecheck/build verte (`progress.md`)
+- Architecture — stack/API/DB inchangées ; nouvelle coque `components/ide/`, tokens et polices réécrits, types de contenu ajustés (`architecture.md`, `data-model.md`, `api.md`)
+
+**Décisions validées:** voir `decisions.md` — objectif : remplacer le site en ligne (Vercel) à la même URL
+
+**Blocages:**
+
+- aucun (note : `format:check` déjà rouge sur `main`, préexistant)
+
+**Prochaine action:**
+
+- Lot 2 : contenu (types `ide`, `hero.role`, `hero.stack`, `skills.code`, `journey.steps[].commit` ; FR/EN ; `lib/ide-files.ts`), puis lots 3→6.
+
+**Dernière mise à jour:** 2026-12-23

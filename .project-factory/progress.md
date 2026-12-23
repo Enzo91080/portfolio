@@ -1,0 +1,6 @@
+# Progress
+
+> Journal chronologique, une entrée par lot de travail significatif.
+
+- **2026-12-23** — Lot 0 : branche `feat/ide-redesign` créée depuis `main` (27c3e76). État de départ vérifié — Tests: aucun test dans le repo — Lint: ok (6/6 tâches) — Typecheck: ok (6/6) — Build: ok (web : `/fr`, `/en`, 4 études de cas en SSG) — Notes: `pnpm format:check` échoue déjà sur `main` (37 fichiers du repo non formatés, dont `packages/content/src/*.ts`, `README.md`, `pnpm-workspace.yaml`) ; préexistant, non corrigé (hors périmètre). Les fichiers touchés par la refonte seront formatés au fil des lots.
+- **2026-12-23** — Lot 1 : polices JetBrains Mono (400/500/700/800) + IBM Plex Sans (400/500/600) via `next/font` ; tokens IDE sombre/clair dans `globals.css` (bg, side, surface, hover, line, line-strong, ink, muted, comment, kw, str, fn, num, accent, on-accent) + utilitaires Tailwind ; `themeColor` #0E1015 ; texte sur accent passé en `on-accent` (bouton, pipeline Créneo). Alias transitoires gardés pour l'ancienne UI (`accent-soft`, `navbg`, `plate*`, `portrait-*`, `shadow-float`, `font-display` → mono), à retirer au lot 6 — Tests: aucun — Lint: ok — Typecheck: ok — Build: ok — Notes: rendu visuel non contrôlé dans un navigateur à ce stade (l'ancienne mise en page s'affiche avec la nouvelle palette, état intermédiaire attendu).

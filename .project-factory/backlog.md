@@ -1,0 +1,74 @@
+# Backlog — refonte DA « IDE »
+
+> Branche dédiée `feat/ide-redesign`. Chaque lot se termine par `pnpm lint`,
+> `pnpm typecheck`, `pnpm build` verts et un commit. Le site doit rester utilisable
+> à la fin de chaque lot (pas d'état cassé entre deux commits).
+> Constat : aucun test automatisé ni CI dans le repo aujourd'hui.
+
+## Lot 0 — Préparation
+
+- [x] Créer la branche `feat/ide-redesign` depuis `main`.
+- [x] Vérifier l'état de départ : `pnpm lint`, `pnpm typecheck`, `pnpm build` verts (noter tout échec préexistant dans `progress.md`).
+
+## Lot 1 — Fondations visuelles
+
+- [x] `lib/fonts.ts` : JetBrains Mono (400/500/700/800) + IBM Plex Sans (400/500/600) via `next/font`, variables `--font-mono` / `--font-sans`.
+- [x] `globals.css` : tokens IDE sombre (`:root`) + clair (`[data-theme="light"]`), `@theme inline` (couleurs `bg side surface line ink muted comment kw str fn num accent on-accent hover`), alias shadcn remappés, `scroll-padding-top`, `::selection`, focus ambre, reduced-motion.
+- [x] `layout.tsx` : `themeColor` `#0E1015`.
+- [x] Contrôle : les pages existantes buildent et s'affichent avec les nouvelles couleurs/polices (aucun token supprimé encore utilisé — `grep` des anciens noms).
+
+## Lot 2 — Contenu
+
+- [ ] `packages/content/src/types.ts` : ajouter `ide`, `hero.role`, `hero.stack`, `skills.code`, `journey.steps[].commit` ; garder les anciens champs le temps de la migration.
+- [ ] `fr.ts` / `en.ts` : remplir les nouveaux champs (textes des maquettes ; EN traduit).
+- [ ] `apps/web/src/lib/ide-files.ts` : arbre de fichiers typé (sections, études de cas, CV, `a-venir.md`).
+
+## Lot 3 — Coque IDE (`components/ide/`)
+
+- [ ] `active-file-provider.tsx` (contexte + `useActiveSection`).
+- [ ] `title-bar.tsx`, `explorer.tsx` (+ repli tablette), `editor-tabs.tsx`, `breadcrumbs.tsx`, `gutter.tsx`.
+- [ ] `status-bar.tsx` : disponibilité, fichier actif, FR/EN (logique de `locale-switcher` déplacée), thème (`useTheme`).
+- [ ] `files-sheet.tsx` : Dialog radix (focus piégé, Échap, fermeture au clic sur un lien).
+- [ ] `ide-shell.tsx` assemblant le tout ; branché sur la page d'accueil à la place de `SiteHeader`/`SiteFooter`.
+- [ ] Contrôle : navigation clavier complète (skip link → explorateur → contenu → status bar), `aria-current` correct au scroll, menu Fichiers à 375 px.
+
+## Lot 4 — Sections de l'accueil
+
+- [ ] `readme-section.tsx` + `typed-lead.tsx` + `image-pane.tsx` (remplacent `components/hero/*`, supprimés à la fin du lot).
+- [ ] `projects-section.tsx` restylé (Créneo vedette, WebCMS, `a-venir.md`).
+- [ ] `about-section.tsx` + `code-block.tsx` (compétences en `export const skills`).
+- [ ] `journey-section.tsx` + `git-log.tsx` (graphe, HEAD ambre, branche alternance) ; `journey-timeline.tsx` supprimé.
+- [ ] `contact-section.tsx` restylé en panneau terminal ; `contact-form.tsx` : rendu seulement (prompt `›`, états erreur/envoi/succès/échec), logique et appel API inchangés.
+- [ ] Footer intégré à l'éditeur ; `components/layout/*` obsolètes supprimés.
+
+## Lot 5 — Études de cas & 404
+
+- [ ] Gabarit commun : coque + `outline.tsx` (sommaire suivi au scroll) + en-tête + « Fichier suivant ».
+- [ ] `creneo-case-study.tsx` restylé (architecture en couches + pipeline CI).
+- [ ] `webcms-case-study.tsx` restylé sur le même gabarit (pas de maquette dédiée).
+- [ ] `not-found.tsx` : « File not found » dans la coque.
+
+## Lot 6 — Nettoyage contenu & code mort
+
+- [ ] Retirer de `types.ts`, `fr.ts`, `en.ts` les champs du hero à strates (`layers`, `transition*`, `scrollHint`, `portrait.placeholder`).
+- [ ] Supprimer primitives/hook/composants plus utilisés (`grep` des imports), dépendance `motion` gardée seulement si encore utilisée.
+
+## Lot 7 — QA (Phase 8)
+
+- [ ] Parcours manuels navigateur (desktop 1440, tablette 768, mobile 375/320) : accueil, ancres, études de cas, 404, FR/EN, thème, formulaire (erreurs + envoi réel vers API locale).
+- [ ] Accessibilité : passe `ecc:a11y-architect` + Lighthouse (cible ≥ 95) ; contrastes des deux thèmes ; `prefers-reduced-motion`.
+- [ ] Performance : Lighthouse mobile ≥ 90, poids JS client de la coque, LCP portrait.
+- [ ] Décision tests automatisés : proposer un smoke test Playwright (rendu accueil + navigation + formulaire) si Enzo le souhaite.
+
+## Lot 8 — Sécurité & livraison (Phases 9–11)
+
+- [ ] Revue `ecc:security-reviewer` du diff (aucun secret côté web, liens externes `rel="noopener noreferrer"`, honeypot conservé).
+- [ ] Revue `ecc:code-reviewer` / `ecc:react-reviewer` avant merge.
+- [ ] Mise à jour README (section DA).
+- [ ] Push de la branche → preview Vercel ; validation visuelle par Enzo sur la preview (envoi du formulaire testé en local, CORS).
+- [ ] PR vers `main` ; merge = mise en production Vercel à la même URL (action externe : confirmation explicite d'Enzo).
+- [ ] Contrôle post-déploiement : `/fr`, `/en`, ancres, études de cas, envoi réel du formulaire, Lighthouse en production ; rollback Vercel prêt si besoin.
+
+## Reporté (hors refonte)
+
+- Palette de commandes Ctrl/Cmd + K, raccourcis avancés, mini-terminal interactif, thèmes supplémentaires.
