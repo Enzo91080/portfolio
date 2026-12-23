@@ -60,10 +60,11 @@
 
 ## Lot 7 — QA (Phase 8)
 
-- [ ] Parcours manuels navigateur (desktop 1440, tablette 768, mobile 375/320) : accueil, ancres, études de cas, 404, FR/EN, thème, formulaire (erreurs + envoi réel vers API locale).
-- [ ] Accessibilité : passe `ecc:a11y-architect` + Lighthouse (cible ≥ 95) ; contrastes des deux thèmes ; `prefers-reduced-motion`.
-- [ ] Performance : Lighthouse mobile ≥ 90, poids JS client de la coque, LCP portrait.
-- [ ] Décision tests automatisés : proposer un smoke test Playwright (rendu accueil + navigation + formulaire) si Enzo le souhaite.
+- [x] Parcours navigateur (prod `next start`) : accueil, études de cas, 404 FR/EN, thème clair/sombre ; 1440 / 1024 / 412 / 375 px vérifiés aux lots 3–7. 768 et 320 px non revérifiés à ce lot.
+- [x] Accessibilité : Lighthouse 100 sur `/fr` (mobile, clair), `/en` (desktop, sombre), `/fr/projets/creneo`, `/en/projects/webcms`, 404 (snapshot) ; contraste de la gouttière corrigé (2,31:1 → ≈ 4,9:1) ; `prefers-reduced-motion` : lead affiché d'emblée, aucune animation ; clavier : lien d'évitement, ordre logique, honeypot hors tabulation, focus visible (outline ambre 2 px).
+- [x] Performance : trace mobile (Slow 4G, CPU ×4) sur `/fr` : LCP 1 667 ms, CLS 0 ; desktop CLS 0,042. Pistes mineures non traitées : CSS bloquant (≈ 0,5 s FCP), image portrait (≈ 20 kB), polyfills (≈ 14 kB).
+- [x] Best Practices 96 → 100 : favicon `app/icon.svg` ajouté (404 console).
+- [ ] Décision tests automatisés : smoke test Playwright proposé, en attente de la décision d'Enzo.
 
 ## Données réelles à fournir par Enzo (bloquant avant mise en production)
 

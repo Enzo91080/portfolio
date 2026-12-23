@@ -11,7 +11,7 @@ export function Gutter({ firstLine }: GutterProps) {
   return (
     <div
       aria-hidden="true"
-      className="text-comment pointer-events-none absolute inset-y-0 left-0 hidden w-12 overflow-hidden pt-20 text-right font-mono text-[12px] leading-6 opacity-55 select-none md:block lg:w-16 lg:pt-24"
+      className="text-comment pointer-events-none absolute inset-y-0 left-0 hidden w-12 overflow-hidden pt-20 text-right font-mono text-[12px] leading-6 select-none md:block lg:w-16 lg:pt-24"
     >
       {Array.from({ length: GUTTER_LINES }, (_, index) => (
         <span key={index} className="block pr-[18px]">
