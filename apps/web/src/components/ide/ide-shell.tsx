@@ -1,6 +1,7 @@
-import type { ProjectSlug, SiteContent } from "@portfolio/content";
+import type { SiteContent } from "@portfolio/content";
 import type { Locale } from "@portfolio/contracts";
 import type { ReactNode } from "react";
+import type { IdeFile } from "@/lib/ide-files";
 import { ActiveFileProvider } from "./active-file";
 import { EditorHeader } from "./editor-header";
 import { Explorer } from "./explorer";
@@ -10,8 +11,8 @@ import { TitleBar } from "./title-bar";
 type IdeShellProps = {
   locale: Locale;
   content: SiteContent;
-  /** Set on a case-study page: that file is open instead of the home sections. */
-  caseStudy?: ProjectSlug;
+  /** Set outside the home page: the file open instead of the home sections. */
+  file?: IdeFile;
   /** Extra explorer panel, e.g. a case study's outline. */
   explorerPanel?: ReactNode;
   /** Page content; must contain the `<main id="contenu">` landmark. */
@@ -23,12 +24,12 @@ type IdeShellProps = {
  * breadcrumb, then the page, then the status bar. The page scrolls the window;
  * the chrome stays put with sticky / fixed positioning.
  */
-export function IdeShell({ locale, content, caseStudy, explorerPanel, children }: IdeShellProps) {
+export function IdeShell({ locale, content, file, explorerPanel, children }: IdeShellProps) {
   const { ide, a11y, nav, links } = content;
   const rootName = ide.windowTitle.split(" ")[0] ?? ide.windowTitle;
 
   return (
-    <ActiveFileProvider caseStudy={caseStudy}>
+    <ActiveFileProvider file={file}>
       <a
         href="#contenu"
         className="focus:bg-accent focus:text-on-accent sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-3 focus:z-[100] focus:rounded-md focus:px-3.5 focus:py-2 focus:font-mono focus:text-[13px]"

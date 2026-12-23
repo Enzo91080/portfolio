@@ -85,6 +85,14 @@ export const cvFile = {
   target: { kind: "download" },
 } as const satisfies IdeFile;
 
+/** Shown in the tabs and breadcrumb of the 404 page; not part of the tree. */
+export const missingFile = {
+  name: "404.md",
+  ext: "md",
+  depth: 0,
+  target: { kind: "placeholder" },
+} as const satisfies IdeFile;
+
 /** Explorer order: README, the projects folder and its files, then the rest. */
 export const explorerTree: readonly IdeFile[] = [
   sectionFiles.accueil,

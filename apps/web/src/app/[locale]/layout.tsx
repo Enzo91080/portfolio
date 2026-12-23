@@ -3,11 +3,10 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import Script from "next/script";
+import { ThemeScript } from "@/components/theme-script";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/env";
 import { fontVariables } from "@/lib/fonts";
-import { themeInitScript } from "@/lib/theme-script";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -54,10 +53,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

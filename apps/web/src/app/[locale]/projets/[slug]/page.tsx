@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { CaseStudyHeader } from "@/components/case-study/case-study-header";
-import { CreneoCaseStudy } from "@/components/case-study/creneo-case-study";
+import { CreneoCaseStudy, creneoOutline } from "@/components/case-study/creneo-case-study";
 import { NextProject } from "@/components/case-study/next-project";
-import { WebcmsCaseStudy } from "@/components/case-study/webcms-case-study";
+import { WebcmsCaseStudy, webcmsOutline } from "@/components/case-study/webcms-case-study";
+import { IdeShell } from "@/components/ide/ide-shell";
+import { Outline } from "@/components/ide/outline";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { caseStudyFiles } from "@/lib/ide-files";
 
-// Only the known case studies exist; anything else is a 404.
-export const dynamicParams = false;
+// Known case studies are prerendered; any other slug renders on request and
+// calls notFound(), so it gets the localized 404 inside the editor shell.
 
 export function generateStaticParams() {
   return projectSlugs.map((slug) => ({ slug }));
@@ -33,7 +35,12 @@ export async function generateMetadata({
       canonical: pathFor(locale),
       languages: { fr: pathFor("fr"), en: pathFor("en"), "x-default": pathFor("fr") },
     },
-    openGraph: { type: "article", title: seo.title, description: seo.description, url: pathFor(locale) },
+    openGraph: {
+      type: "article",
+      title: seo.title,
+      description: seo.description,
+      url: pathFor(locale),
+    },
   };
 }
 
@@ -45,25 +52,30 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
   const content = getContent(locale);
   const study = content.caseStudies[slug];
 
+  const chrome = content.caseStudyChrome;
+  const skillGroups = content.skills.groups;
+  const outline = study.kind === "product" ? creneoOutline(study) : webcmsOutline(study);
+
   return (
-    <>
-      <CaseStudyHeader
-        locale={locale}
-        number={study.number}
-        total={projectSlugs.length}
-        person={content.person}
-        nav={content.nav}
-        a11y={content.a11y}
-        chrome={content.caseStudyChrome}
-      />
+    <IdeShell
+      locale={locale}
+      content={content}
+      file={caseStudyFiles[slug]}
+      explorerPanel={<Outline title={chrome.tocLabel} items={outline} />}
+    >
       <main id="contenu">
         {study.kind === "product" ? (
-          <CreneoCaseStudy study={study} />
+          <CreneoCaseStudy study={study} counter={chrome.counter} skillGroups={skillGroups} />
         ) : (
-          <WebcmsCaseStudy study={study} tocLabel={content.caseStudyChrome.tocLabel} />
+          <WebcmsCaseStudy study={study} counter={chrome.counter} skillGroups={skillGroups} />
         )}
-        <NextProject label={content.caseStudyChrome.nextLabel} next={study.next} />
       </main>
-    </>
+      <NextProject
+        navLabel={`${chrome.backLabel} · ${chrome.nextLabel}`}
+        backLabel={chrome.backLabel}
+        nextLabel={chrome.nextLabel}
+        next={study.next}
+      />
+    </IdeShell>
   );
 }

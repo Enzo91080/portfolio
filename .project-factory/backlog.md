@@ -45,10 +45,12 @@
 
 ## Lot 5 — Études de cas & 404
 
-- [ ] Gabarit commun : coque + `outline.tsx` (sommaire suivi au scroll) + en-tête + « Fichier suivant ».
-- [ ] `creneo-case-study.tsx` restylé (architecture en couches + pipeline CI).
-- [ ] `webcms-case-study.tsx` restylé sur le même gabarit (pas de maquette dédiée).
-- [ ] `not-found.tsx` : « File not found » dans la coque.
+- [x] Gabarit commun : coque (`IdeShell` prend désormais `file`) + `ide/outline.tsx` (sommaire suivi au scroll, ≥ 1024 px) + `case-study/case-section.tsx` + « Fichier suivant » (`next-project.tsx`).
+- [x] `creneo-case-study.tsx` restylé (architecture en couches + pipeline CI) ; 4 titres de section ajoutés au contenu FR/EN (fonctionnalités, choix, galerie, résultat) comme sur la maquette.
+- [x] `webcms-case-study.tsx` restylé sur le même gabarit (ancres `w1…w7` → ids lisibles).
+- [x] `not-found.tsx` : « Fichier introuvable » (`404.md`) dans la coque ; `[locale]/[...rest]` + `dynamicParams` par défaut pour que toute URL inconnue reçoive cette 404 (avant : 404 générique de Next).
+- [x] Script de thème : `next/script` remplacé par `components/theme-script.tsx` (script en ligne du guide Next 16 + rattrapage client), sinon la 404 ignorait le thème clair.
+- [x] Supprimés : `case-study-header`, `split-row`, `layout/locale-switcher`, `layout/theme-toggle`, `primitives/{availability,container,mono-label,reveal}`, CSS `container-site` et `[data-reveal]`.
 
 ## Lot 6 — Nettoyage contenu & code mort
 

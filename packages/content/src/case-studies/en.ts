@@ -52,6 +52,7 @@ export const creneoEn: CreneoCaseStudy = {
   },
   features: {
     label: "03 — Key features",
+    title: "What the salon uses every day.",
     agenda: {
       title: "Shared calendar",
       body: "Day / week view per staff member, drag-and-drop appointments, real-time conflict detection.",
@@ -94,6 +95,7 @@ export const creneoEn: CreneoCaseStudy = {
   },
   decisions: {
     label: "05 — Technical decisions",
+    title: "Every tool is there for a reason.",
     items: [
       {
         term: "React + TypeScript",
@@ -149,6 +151,7 @@ export const creneoEn: CreneoCaseStudy = {
   },
   gallery: {
     label: "07 — Gallery",
+    title: "The interface, up close.",
     wide: { placeholder: "Wide view — today’s calendar" },
     items: [
       { placeholder: "Detail — appointment" },
@@ -158,6 +161,7 @@ export const creneoEn: CreneoCaseStudy = {
   },
   outcome: {
     label: "08 — Outcome",
+    title: "From idea to production.",
     items: [
       {
         title: "What I built",

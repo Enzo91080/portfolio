@@ -98,6 +98,7 @@ export interface CreneoCaseStudy extends CaseStudyBase {
   };
   features: {
     label: string;
+    title: string;
     agenda: TitledText & { media: Media };
     booking: TitledText & { media: [Media, Media, Media] };
     services: TitledText & { media: Media };
@@ -113,10 +114,10 @@ export interface CreneoCaseStudy extends CaseStudyBase {
     pipelineLabel: string;
     pipeline: string[];
   };
-  decisions: { label: string; items: Term[] };
+  decisions: { label: string; title: string; items: Term[] };
   challenges: { label: string; title: string; items: TitledText[] };
-  gallery: { label: string; wide: Media; items: Media[] };
-  outcome: { label: string; items: TitledText[] };
+  gallery: { label: string; title: string; wide: Media; items: Media[] };
+  outcome: { label: string; title: string; items: TitledText[] };
 }
 
 export interface WebcmsCaseStudy extends CaseStudyBase {

@@ -1,387 +1,342 @@
-import type { CreneoCaseStudy as CreneoContent } from "@portfolio/content";
-import { AvailabilityDot } from "@/components/primitives/availability";
+import type { CreneoCaseStudy as CreneoContent, SiteContent } from "@portfolio/content";
+import type { OutlineItem } from "@/components/ide/outline";
+import { StackLine } from "@/components/ide/stack-line";
 import { MediaFrame } from "@/components/primitives/media-frame";
-import { MetaList } from "@/components/primitives/mono-label";
-import { Reveal } from "@/components/primitives/reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { SplitRow } from "./split-row";
+import { CASE_PADDING, CaseSection, H3, outlineItem, Pane, PROSE } from "./case-section";
 
-const H2 = "font-display text-[length:clamp(30px,3.6vw,52px)] font-semibold leading-[1.1] tracking-[-0.035em]";
-const SECTION = "container-site pt-[clamp(96px,12vw,180px)]";
+type SkillGroups = SiteContent["skills"]["groups"];
 
-/** Product case study, presented like a real SaaS rather than a school project. */
-export function CreneoCaseStudy({ study }: { study: CreneoContent }) {
+/** Section anchors, also used by the outline. */
+const IDS = {
+  context: "contexte",
+  solution: "solution",
+  features: "fonctionnalites",
+  architecture: "architecture",
+  decisions: "choix",
+  challenges: "challenges",
+  gallery: "galerie",
+  outcome: "resultat",
+} as const;
+
+export function creneoOutline(study: CreneoContent): OutlineItem[] {
+  return [
+    outlineItem(IDS.context, study.context.label),
+    outlineItem(IDS.solution, study.solution.label),
+    outlineItem(IDS.features, study.features.label),
+    outlineItem(IDS.architecture, study.architecture.label),
+    outlineItem(IDS.decisions, study.decisions.label),
+    outlineItem(IDS.challenges, study.challenges.label),
+    outlineItem(IDS.gallery, study.gallery.label),
+    outlineItem(IDS.outcome, study.outcome.label),
+  ];
+}
+
+type CreneoCaseStudyProps = {
+  study: CreneoContent;
+  counter: string;
+  skillGroups: SkillGroups;
+};
+
+/** Product case study, read as `projets/creneo.md`. */
+export function CreneoCaseStudy({ study, counter, skillGroups }: CreneoCaseStudyProps) {
   return (
     <>
-      <Hero study={study} />
-      <Context study={study} />
+      <Header study={study} counter={counter} skillGroups={skillGroups} />
+      <CaseSection id={IDS.context} label={study.context.label} title={study.context.title}>
+        <p className={cn(PROSE, "mt-6 text-[17px]")}>{study.context.body}</p>
+      </CaseSection>
+      <Solution solution={study.solution} />
       <Features features={study.features} />
       <Architecture architecture={study.architecture} />
       <Decisions decisions={study.decisions} />
-      <Challenges challenges={study.challenges} />
+      <NumberedGrid
+        id={IDS.challenges}
+        label={study.challenges.label}
+        title={study.challenges.title}
+        items={study.challenges.items}
+        marker={(index) => `// ${String(index + 1).padStart(2, "0")}`}
+      />
       <Gallery gallery={study.gallery} />
-      <Outcome outcome={study.outcome} />
+      <NumberedGrid
+        id={IDS.outcome}
+        label={study.outcome.label}
+        title={study.outcome.title}
+        items={study.outcome.items}
+        marker={() => "✓"}
+        markerClass="text-str"
+      />
     </>
   );
 }
 
-function Hero({ study }: { study: CreneoContent }) {
-  const facts = [...study.facts, study.status];
+function Header({ study, counter, skillGroups }: CreneoCaseStudyProps) {
+  const facts = study.facts;
   return (
-    <>
-      <section aria-labelledby="cs-title" className="container-site pt-[clamp(56px,8vw,112px)]">
-        <MetaList accentFirst={study.number} items={study.meta} />
-        <h1
-          id="cs-title"
-          className="mt-3 font-display text-[clamp(88px,19vw,300px)] font-extrabold leading-[0.8] tracking-[-0.06em]"
-        >
+    <header className={cn("border-line border-b", CASE_PADDING)}>
+      <div className="max-w-[1000px]">
+        <p className="text-comment flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-[12.5px]">
+          <span>{`// ${counter} ${study.number}`}</span>
+          <span>{study.meta.join(" · ")}</span>
+          <span className="text-str rounded border border-current px-2 py-[3px] text-[11px] font-medium">
+            {study.status.value}
+          </span>
+        </p>
+        <h1 className="mt-4 font-mono text-[length:clamp(64px,10vw,152px)] leading-[0.85] font-extrabold tracking-[-0.07em]">
           {study.title}
         </h1>
-        <div className="mt-[clamp(32px,4vw,56px)] flex flex-wrap items-end gap-x-[clamp(32px,5vw,80px)] gap-y-8">
-          <p className="max-w-[34ch] flex-[2_1_380px] text-pretty font-display text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.3] tracking-[-0.02em]">
-            {study.lead}
-          </p>
-          <div className="flex flex-[1_1_280px] flex-col gap-5">
-            <div className="font-mono text-[12px] leading-[1.9] text-muted">{study.stack}</div>
-            <div className="flex flex-wrap gap-2.5">
-              <Button asChild>
-                <a href={study.demo.href}>
-                  {study.demo.label} <span aria-hidden="true">↗</span>
-                </a>
-              </Button>
-              <Button asChild variant="outline">
-                <a href={study.repository.href}>
-                  {study.repository.label} <span aria-hidden="true">↗</span>
-                </a>
-              </Button>
-            </div>
-          </div>
+        <p className="mt-7 max-w-[36ch] font-mono text-[length:clamp(20px,2vw,27px)] leading-[1.35] font-medium tracking-[-0.025em] text-pretty">
+          {study.lead}
+        </p>
+        <p className="mt-5">
+          <StackLine value={study.stack} groups={skillGroups} />
+        </p>
+        <div className="mt-8 flex flex-wrap gap-2.5">
+          <Button asChild>
+            <a href={study.demo.href}>
+              {study.demo.label} <span aria-hidden="true">↗</span>
+            </a>
+          </Button>
+          <Button asChild variant="outline">
+            <a href={study.repository.href}>
+              {study.repository.label} <span aria-hidden="true">↗</span>
+            </a>
+          </Button>
         </div>
-      </section>
-
-      <div className="mx-auto mt-[clamp(48px,6vw,88px)] max-w-[1600px] px-[clamp(12px,2vw,32px)]">
-        <MediaFrame
-          media={study.heroMedia}
-          sizes="(min-width: 1600px) 1536px, 96vw"
-          className="aspect-[16/9] rounded-[12px]"
-        />
-      </div>
-
-      <section className="container-site pt-10">
-        <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-8 gap-y-6 text-[15px]">
+        <dl className="border-line mt-12 grid gap-6 border-y py-5 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((fact) => (
-            <div key={fact.term} className="border-t border-line-strong pt-3">
-              <dt className="font-mono text-[11px] text-muted">{fact.term}</dt>
-              <dd className="mt-1 flex items-center gap-2">
-                {fact === study.status ? <AvailabilityDot /> : null}
-                {fact.value}
-              </dd>
+            <div key={fact.term}>
+              <dt className="text-comment font-mono text-[12px]">{fact.term}</dt>
+              <dd className="mt-1.5 text-[14.5px] leading-normal">{fact.value}</dd>
             </div>
           ))}
-        </dl>
-      </section>
-    </>
-  );
-}
-
-function Context({ study }: { study: CreneoContent }) {
-  const { context, solution } = study;
-  return (
-    <section className={cn(SECTION, "grid gap-[clamp(72px,9vw,140px)]")}>
-      <Reveal>
-        <SplitRow label={context.label}>
-          <h2 className={cn(H2, "text-balance")}>{context.title}</h2>
-          <p className="mt-6 max-w-[62ch] text-pretty text-[17px] text-muted">{context.body}</p>
-        </SplitRow>
-      </Reveal>
-      <Reveal>
-        <SplitRow label={solution.label}>
-          <h2 className={cn(H2, "text-balance")}>
-            {solution.titleBefore}
-            <span className="text-accent">{solution.titleHighlight}</span>
-          </h2>
-          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-12 gap-y-8">
-            {solution.items.map((item) => (
-              <div key={item.title} className="border-t border-line-strong pt-4">
-                <h3 className="font-display text-[20px] font-semibold">{item.title}</h3>
-                <p className="mt-2 text-[15.5px] text-muted">{item.body}</p>
-              </div>
-            ))}
+          <div>
+            <dt className="text-comment font-mono text-[12px]">{study.status.term}</dt>
+            <dd className="text-str mt-1.5 text-[14.5px] leading-normal">
+              <span aria-hidden="true">● </span>
+              {study.status.value}
+            </dd>
           </div>
-        </SplitRow>
-      </Reveal>
-    </section>
+        </dl>
+        <MediaFrame
+          media={study.heroMedia}
+          sizes="(min-width: 1024px) 1000px, 100vw"
+          className="mt-12 aspect-[16/9] rounded-md"
+        />
+      </div>
+    </header>
   );
 }
 
-function FeatureText({
-  letter,
-  title,
-  body,
-  size = "lg",
-}: {
-  letter: string;
-  title: string;
-  body: string;
-  size?: "lg" | "md";
-}) {
+function Solution({ solution }: { solution: CreneoContent["solution"] }) {
   return (
-    <>
-      <div className="font-mono text-[11.5px] text-accent">{letter}</div>
-      <h3
-        className={cn(
-          "mt-2 font-display font-semibold",
-          size === "lg" ? "text-[28px] leading-[1.15] tracking-[-0.025em]" : "text-[22px] tracking-[-0.02em]",
-        )}
-      >
-        {title}
-      </h3>
-      <p className={cn("text-muted", size === "lg" ? "mt-3 text-[15.5px]" : "mt-1.5 text-[15px]")}>
-        {body}
-      </p>
-    </>
+    <CaseSection
+      id={IDS.solution}
+      label={solution.label}
+      title={
+        <>
+          {solution.titleBefore}
+          <span className="text-fn">{solution.titleHighlight}</span>
+        </>
+      }
+    >
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {solution.items.map((item) => (
+          <div key={item.title} className="border-line bg-surface rounded-md border p-5">
+            <h3 className={H3}>{item.title}</h3>
+            <p className={cn(PROSE, "mt-2 text-[15px]")}>{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </CaseSection>
   );
 }
 
-const PHONE_OFFSETS = ["mt-0", "mt-12", "mt-24"];
+const FEATURE_ROW =
+  "border-line grid items-center gap-10 border-b py-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]";
+
+function FeatureText({ title, body }: { title: string; body: string }) {
+  return (
+    <div>
+      <h3 className={H3}>{title}</h3>
+      <p className={cn(PROSE, "mt-2 text-[15px]")}>{body}</p>
+    </div>
+  );
+}
 
 function Features({ features }: { features: CreneoContent["features"] }) {
   const { agenda, booking, services, clients } = features;
   return (
-    <section aria-labelledby="cs-features" className={SECTION}>
-      <div className="flex justify-between gap-4 border-t border-line-strong pt-4 font-mono text-[12px] text-muted">
-        <h2 id="cs-features" className="font-normal">
-          {features.label}
-        </h2>
-        <span>4</span>
-      </div>
-
-      <Reveal className="mt-14 flex flex-wrap items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8">
-        <MediaFrame
-          media={agenda.media}
-          sizes="(min-width: 1100px) 66vw, 100vw"
-          className="aspect-[16/10] flex-[8_1_480px] rounded-[10px]"
-        />
-        <div className="flex-[3_1_240px] pb-2">
-          <FeatureText letter="a" title={agenda.title} body={agenda.body} />
+    <CaseSection id={IDS.features} label={features.label} title={features.title}>
+      <div className="border-line mt-10 border-t">
+        <div className={FEATURE_ROW}>
+          <FeatureText title={agenda.title} body={agenda.body} />
+          <MediaFrame
+            media={agenda.media}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="aspect-[16/10] rounded-md"
+          />
         </div>
-      </Reveal>
-
-      <Reveal className="mt-[clamp(72px,9vw,128px)] flex flex-wrap-reverse items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8">
-        <div className="flex-[3_1_240px] pb-2">
-          <FeatureText letter="b" title={booking.title} body={booking.body} />
+        <div className={FEATURE_ROW}>
+          <FeatureText title={booking.title} body={booking.body} />
+          <div className="grid grid-cols-3 gap-4">
+            {booking.media.map((media) => (
+              <MediaFrame
+                key={media.placeholder}
+                media={media}
+                sizes="(min-width: 1024px) 180px, 30vw"
+                className="aspect-[9/19] rounded-md"
+              />
+            ))}
+          </div>
         </div>
-        <div className="flex flex-[8_1_480px] gap-[clamp(12px,2vw,24px)]">
-          {booking.media.map((media, index) => (
-            <MediaFrame
-              key={media.placeholder}
-              media={media}
-              sizes="(min-width: 1100px) 20vw, 30vw"
-              className={cn("aspect-[9/19] flex-1 rounded-[18px]", PHONE_OFFSETS[index])}
-            />
-          ))}
-        </div>
-      </Reveal>
-
-      <Reveal className="mt-[clamp(72px,9vw,128px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-x-[clamp(32px,5vw,72px)] gap-y-12">
-        {[
-          { letter: "c", item: services },
-          { letter: "d", item: clients },
-        ].map(({ letter, item }) => (
-          <div key={letter}>
+        {[services, clients].map((item) => (
+          <div key={item.title} className={FEATURE_ROW}>
+            <FeatureText title={item.title} body={item.body} />
             <MediaFrame
               media={item.media}
-              sizes="(min-width: 1100px) 45vw, 100vw"
-              className="aspect-[4/3] rounded-[10px]"
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="aspect-[16/10] rounded-md"
             />
-            <div className="mt-5 flex gap-4">
-              <span className="pt-1.5 font-mono text-[11.5px] text-accent">{letter}</span>
-              <div>
-                <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em]">{item.title}</h3>
-                <p className="mt-1.5 text-[15px] text-muted">{item.body}</p>
-              </div>
-            </div>
           </div>
         ))}
-      </Reveal>
-    </section>
+      </div>
+    </CaseSection>
   );
 }
 
-function Architecture({ architecture }: { architecture: CreneoContent["architecture"] }) {
-  const lastLayer = architecture.layers.length - 1;
-  const lastStep = architecture.pipeline.length - 1;
-  return (
-    <section
-      aria-labelledby="cs-architecture"
-      className="mt-[clamp(96px,12vw,180px)] border-y border-line bg-surface"
-    >
-      <div className="container-site flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-12 py-[clamp(72px,9vw,128px)]">
-        <div className="flex-[1_1_260px]">
-          <div className="font-mono text-[12px] text-muted">{architecture.label}</div>
-          <h2
-            id="cs-architecture"
-            className="mt-4 font-display text-[length:clamp(30px,3.4vw,48px)] font-semibold leading-[1.1] tracking-[-0.035em]"
-          >
-            {architecture.title}
-          </h2>
-          <p className="mt-5 max-w-[40ch] text-[15.5px] text-muted">{architecture.body}</p>
-        </div>
+/** Layer name colours follow the stack colours: front, API and back, data. */
+const LAYER_COLORS = ["text-fn", "text-kw", "text-kw", "text-num"];
 
-        <div className="min-w-0 flex-[2_1_520px]">
-          <div className="relative rounded-[12px] border border-dashed border-line-strong px-[clamp(16px,3vw,40px)] pb-8 pt-14">
-            <span className="absolute -top-2.5 left-6 bg-surface px-2.5 font-mono text-[11.5px] text-muted">
-              {architecture.runtimeTag}
-            </span>
-            <span className="absolute -top-2.5 right-6 bg-surface px-2.5 font-mono text-[11.5px] text-accent">
-              {architecture.proxyTag}
-            </span>
-            <div className="relative pl-9">
-              <span aria-hidden="true" className="absolute bottom-3.5 left-1 top-3.5 w-px bg-accent" />
-              <ol>
-                {architecture.layers.map((layer, index) => (
-                  <li
-                    key={layer.name}
-                    className={cn(
-                      "relative flex flex-wrap justify-between gap-x-6 gap-y-1 py-3.5",
-                      index < lastLayer && "border-b border-line",
-                    )}
-                  >
+function Architecture({ architecture }: { architecture: CreneoContent["architecture"] }) {
+  return (
+    <CaseSection id={IDS.architecture} label={architecture.label} title={architecture.title}>
+      <p className={cn(PROSE, "mt-5")}>{architecture.body}</p>
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div>
+          <p className="border-fn text-fn mb-1.5 rounded-md border px-4 py-3 font-mono text-[12.5px] font-medium">
+            {architecture.proxyTag}
+          </p>
+          <div className="border-line rounded-lg border border-dashed p-4">
+            <p className="text-comment mb-3 font-mono text-[11.5px]">{architecture.runtimeTag}</p>
+            <ol>
+              {architecture.layers.map((layer, index) => (
+                <li key={layer.name}>
+                  {index > 0 ? (
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "absolute -left-9 top-[21px] size-[9px] rounded-full",
-                        index === 0 ? "bg-accent" : "border border-accent bg-surface",
-                      )}
-                    />
-                    <span className="font-display text-[20px] font-semibold">{layer.name}</span>
-                    <span className="pt-[5px] font-mono text-[12px] text-muted">{layer.detail}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+                      className="text-comment block text-center font-mono text-[12px] leading-[22px]"
+                    >
+                      ↓
+                    </span>
+                  ) : null}
+                  <div className="border-line bg-surface flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md border px-4 py-3.5 font-mono text-[13px]">
+                    <span className={cn("text-[14px] font-bold", LAYER_COLORS[index])}>
+                      {layer.name}
+                    </span>
+                    <span className="text-comment">{layer.detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-
-          <div className="mt-7 font-mono text-[11.5px] text-muted">{architecture.pipelineLabel}</div>
-          <ol className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[12px]">
-            {architecture.pipeline.map((step, index) => (
-              <li key={step} className="flex items-center gap-2">
-                <span
-                  className={cn(
-                    "rounded-full px-3.5 py-2",
-                    index === lastStep ? "bg-accent text-on-accent" : "border border-line-strong",
-                  )}
-                >
-                  {step}
+        </div>
+        <Pane
+          header={
+            <>
+              <span aria-hidden="true" className="text-str">
+                ●
+              </span>
+              {architecture.pipelineLabel}
+            </>
+          }
+        >
+          <ol className="px-4 pt-1 pb-2 font-mono text-[13.5px]">
+            {architecture.pipeline.map((step) => (
+              <li
+                key={step}
+                className="border-line flex h-11 items-center gap-3 border-b last:border-b-0"
+              >
+                <span aria-hidden="true" className="text-str">
+                  ✓
                 </span>
-                {index < lastStep ? (
-                  <span aria-hidden="true" className="text-muted">
-                    →
-                  </span>
-                ) : null}
+                {step}
               </li>
             ))}
           </ol>
-        </div>
+        </Pane>
       </div>
-    </section>
+    </CaseSection>
   );
 }
 
 function Decisions({ decisions }: { decisions: CreneoContent["decisions"] }) {
-  const last = decisions.items.length - 1;
   return (
-    <section aria-labelledby="cs-decisions" className={SECTION}>
-      <Reveal>
-        <SplitRow label={<h2 id="cs-decisions" className="font-normal">{decisions.label}</h2>}>
-          <dl>
-            {decisions.items.map((item, index) => (
-              <div
-                key={item.term}
-                className={cn(
-                  "flex flex-wrap gap-x-8 gap-y-2 border-t py-6",
-                  index === 0 ? "border-line-strong" : "border-line",
-                  index === last && "border-b border-b-line",
-                )}
-              >
-                <dt className="flex-[1_1_200px] font-display text-[20px] font-semibold">{item.term}</dt>
-                <dd className="flex-[2_1_300px] text-muted">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </SplitRow>
-      </Reveal>
-    </section>
+    <CaseSection id={IDS.decisions} label={decisions.label} title={decisions.title}>
+      <dl className="border-line mt-10 border-t">
+        {decisions.items.map((item) => (
+          <div
+            key={item.term}
+            className="border-line grid gap-2 border-b py-[18px] md:grid-cols-[240px_1fr] md:gap-6"
+          >
+            <dt className="text-fn font-mono text-[14px] font-medium">{item.term}</dt>
+            <dd className="text-muted m-0">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </CaseSection>
   );
 }
 
-function Challenges({ challenges }: { challenges: CreneoContent["challenges"] }) {
+type NumberedGridProps = {
+  id: string;
+  label: string;
+  title: string;
+  items: { title: string; body: string }[];
+  marker: (index: number) => string;
+  markerClass?: string;
+};
+
+function NumberedGrid({ id, label, title, items, marker, markerClass }: NumberedGridProps) {
   return (
-    <section aria-labelledby="cs-challenges" className={SECTION}>
-      <div className="font-mono text-[12px] text-muted">{challenges.label}</div>
-      <h2 id="cs-challenges" className={cn(H2, "mt-4 max-w-[20ch]")}>
-        {challenges.title}
-      </h2>
-      <ol className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-12">
-        {challenges.items.map((item, index) => (
-          <Reveal as="li" key={item.title} className="border-t border-line-strong pb-8 pt-6">
-            <span className="font-mono text-[11.5px] text-accent">{String(index + 1).padStart(2, "0")}</span>
-            <h3 className="mt-1.5 font-display text-[21px] font-semibold">{item.title}</h3>
-            <p className="mt-2 text-[15px] text-muted">{item.body}</p>
-          </Reveal>
+    <CaseSection id={id} label={label} title={title}>
+      <ul className="mt-10 grid gap-x-7 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, index) => (
+          <li key={item.title}>
+            <span
+              aria-hidden="true"
+              className={cn("text-comment font-mono text-[12px]", markerClass)}
+            >
+              {marker(index)}
+            </span>
+            <h3 className={cn(H3, "mt-2")}>{item.title}</h3>
+            <p className="text-muted mt-2 text-[15px]">{item.body}</p>
+          </li>
         ))}
-      </ol>
-    </section>
+      </ul>
+    </CaseSection>
   );
 }
 
 function Gallery({ gallery }: { gallery: CreneoContent["gallery"] }) {
   return (
-    <section
-      aria-labelledby="cs-gallery"
-      className="mx-auto max-w-[1600px] px-[clamp(12px,2vw,32px)] pt-[clamp(96px,12vw,180px)]"
-    >
-      <h2 id="cs-gallery" className="px-[clamp(8px,3vw,48px)] font-mono text-[12px] font-normal text-muted">
-        {gallery.label}
-      </h2>
-      <Reveal className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-[clamp(12px,1.6vw,24px)]">
-        <MediaFrame
-          media={gallery.wide}
-          sizes="(min-width: 1600px) 1536px, 96vw"
-          className="col-span-full aspect-[21/9] rounded-[10px]"
-        />
+    <CaseSection id={IDS.gallery} label={gallery.label} title={gallery.title}>
+      <MediaFrame
+        media={gallery.wide}
+        sizes="(min-width: 1024px) 1000px, 100vw"
+        className="mt-8 aspect-[21/9] rounded-md"
+      />
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
         {gallery.items.map((media) => (
           <MediaFrame
             key={media.placeholder}
             media={media}
-            sizes="(min-width: 1100px) 33vw, 100vw"
-            className="aspect-[4/5] rounded-[10px]"
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="aspect-[4/3] rounded-md"
           />
         ))}
-      </Reveal>
-    </section>
-  );
-}
-
-function Outcome({ outcome }: { outcome: CreneoContent["outcome"] }) {
-  const last = outcome.items.length - 1;
-  return (
-    <section aria-labelledby="cs-outcome" className={SECTION}>
-      <h2 id="cs-outcome" className="font-mono text-[12px] font-normal text-muted">
-        {outcome.label}
-      </h2>
-      <Reveal className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-x-12 gap-y-10">
-        {outcome.items.map((item, index) => (
-          <div
-            key={item.title}
-            className={cn("border-t pt-5", index === last ? "border-accent" : "border-line-strong")}
-          >
-            <h3 className="font-display text-[24px] font-semibold tracking-[-0.02em]">{item.title}</h3>
-            <p className="mt-3 text-muted">{item.body}</p>
-          </div>
-        ))}
-      </Reveal>
-    </section>
+      </div>
+    </CaseSection>
   );
 }

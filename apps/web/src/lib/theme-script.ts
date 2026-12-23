@@ -2,7 +2,7 @@
 export const THEME_STORAGE_KEY = "theme";
 
 /**
- * Runs before first paint (next/script, beforeInteractive) so a stored light
+ * Runs before first paint (inline script in <head>) so a stored light
  * theme never flashes dark. Dark is the CSS default on :root. Also flags
  * `html.js`, so CSS can hide what a script is about to animate.
  */

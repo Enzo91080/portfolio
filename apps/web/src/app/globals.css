@@ -179,14 +179,6 @@
   }
 }
 
-/* Site-wide horizontal rhythm: max 1440, margins clamp(20, 5vw, 80). */
-@utility container-site {
-  width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 80px);
-}
-
 /* Block caret after the typed hero lead. */
 @keyframes caret-blink {
   50% {
@@ -200,17 +192,5 @@
     html.js [data-typing="pending"] {
       visibility: hidden;
     }
-  }
-
-  /* One-time scroll reveal: opacity + 24px, 0.9s. Hidden only once JS opts in. */
-  [data-reveal="pending"],
-  [data-reveal="shown"] {
-    transition:
-      opacity 0.9s var(--ease-soft),
-      transform 0.9s var(--ease-soft);
-  }
-  [data-reveal="pending"] {
-    opacity: 0;
-    transform: translateY(24px);
   }
 }
