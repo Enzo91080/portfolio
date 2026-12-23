@@ -4,22 +4,22 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Pill buttons from the design system: radius 999, height 48 (56 for the
- * send action, 52 full-width on mobile).
+ * Editor buttons: radius 6, mono label, height 44 (48 on phones, where they
+ * also share the row). Primary is the amber accent; outline is a hairline.
  */
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,filter] duration-200 disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-md border font-mono font-medium whitespace-nowrap transition-[background-color,border-color,color,filter] duration-200 disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
-        primary: "bg-ink text-bg hover:bg-accent hover:text-on-accent",
-        outline: "border-line-strong hover:border-accent border",
-        accent: "bg-accent text-on-accent hover:text-on-accent hover:brightness-110",
+        primary: "border-accent bg-accent text-on-accent hover:text-on-accent hover:brightness-110",
+        outline: "border-line text-ink hover:border-muted hover:text-ink",
+        accent: "border-accent bg-accent text-on-accent hover:text-on-accent hover:brightness-110",
       },
       size: {
-        default: "h-12 gap-2.5 px-[22px] text-[15px]",
-        lg: "h-14 gap-3 px-7 text-base",
-        block: "h-[52px] w-full justify-center text-base",
+        default: "h-11 px-[18px] text-[13.5px] max-md:h-12 max-md:flex-auto max-md:justify-center",
+        lg: "h-12 px-6 text-[14px]",
+        block: "h-12 w-full justify-center text-[14px]",
       },
     },
     defaultVariants: {

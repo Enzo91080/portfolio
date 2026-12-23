@@ -23,7 +23,7 @@ type ContactFormProps = {
 type Status = "idle" | "sent" | "failed";
 
 const fieldClass =
-  "w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 text-[18px] outline-none transition-[border-color,box-shadow] focus:border-accent focus:shadow-[inset_0_-1px_0_var(--accent)] aria-[invalid=true]:border-danger";
+  "mt-1.5 w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-2.5 font-sans text-[16px] caret-accent outline-none transition-[border-color,box-shadow] focus:border-accent focus:shadow-[inset_0_-1px_0_var(--accent)] aria-[invalid=true]:border-danger";
 
 function isErrorCode(value: unknown): value is ContactErrorCode {
   return (contactErrorCodes as readonly unknown[]).includes(value);
@@ -63,9 +63,15 @@ export function ContactForm({ copy, locale, className }: ContactFormProps) {
 
   if (status === "sent") {
     return (
-      <div role="status" className={cn("border-t border-accent py-10", className)}>
-        <div className="font-mono text-[12px] text-accent">{copy.sentLabel}</div>
-        <p className="mt-3 font-display text-[28px] font-semibold tracking-[-0.02em]">
+      <div role="status" className={cn("font-mono text-[14px] leading-[1.8]", className)}>
+        <div aria-hidden="true" className="text-comment">
+          $ ./contact.sh --send
+        </div>
+        <div className="text-str">
+          <span aria-hidden="true">✓ </span>
+          {copy.sentLabel}
+        </div>
+        <p className="mt-3 text-[22px] leading-[1.3] font-bold tracking-[-0.03em]">
           {copy.sentTitle}
         </p>
       </div>
@@ -80,23 +86,20 @@ export function ContactForm({ copy, locale, className }: ContactFormProps) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className={cn(
-        "relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] content-start gap-x-8 gap-y-2",
-        className,
-      )}
+      className={cn("relative grid content-start gap-y-5", className)}
     >
-      <Field id={`${id}-name`} label={copy.name} error={nameError} className="pt-2">
+      <Field id={`${id}-name`} label={copy.name} error={nameError}>
         <input
           id={`${id}-name`}
           type="text"
           autoComplete="name"
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? `${id}-name-error` : undefined}
-          className={cn(fieldClass, "h-[52px]")}
+          className={fieldClass}
           {...register("name")}
         />
       </Field>
-      <Field id={`${id}-email`} label={copy.email} error={emailError} className="pt-2">
+      <Field id={`${id}-email`} label={copy.email} error={emailError}>
         <input
           id={`${id}-email`}
           type="email"
@@ -104,22 +107,17 @@ export function ContactForm({ copy, locale, className }: ContactFormProps) {
           autoComplete="email"
           aria-invalid={Boolean(emailError)}
           aria-describedby={emailError ? `${id}-email-error` : undefined}
-          className={cn(fieldClass, "h-[52px]")}
+          className={fieldClass}
           {...register("email")}
         />
       </Field>
-      <Field
-        id={`${id}-message`}
-        label={copy.message}
-        error={messageError}
-        className="col-span-full pt-4"
-      >
+      <Field id={`${id}-message`} label={copy.message} error={messageError}>
         <textarea
           id={`${id}-message`}
-          rows={4}
+          rows={5}
           aria-invalid={Boolean(messageError)}
           aria-describedby={messageError ? `${id}-message-error` : undefined}
-          className={cn(fieldClass, "resize-y py-3")}
+          className={cn(fieldClass, "min-h-[120px] resize-y")}
           {...register("message")}
         />
       </Field>
@@ -132,20 +130,12 @@ export function ContactForm({ copy, locale, className }: ContactFormProps) {
         </label>
       </div>
 
-      <div className="col-span-full mt-6 flex flex-wrap items-center justify-between gap-4">
-        <span className="text-[13px] text-muted">{copy.privacy}</span>
-        <Button
-          type="submit"
-          variant="accent"
-          size="lg"
-          disabled={isSubmitting}
-          className="max-sm:w-full max-sm:justify-center"
-        >
-          {isSubmitting ? copy.submitting : copy.submit} <span aria-hidden="true">→</span>
-        </Button>
-      </div>
+      <p className="text-comment text-[13px]">{copy.privacy}</p>
+      <Button type="submit" variant="accent" size="block" disabled={isSubmitting}>
+        {isSubmitting ? copy.submitting : copy.submit} <span aria-hidden="true">⏎</span>
+      </Button>
       {status === "failed" ? (
-        <p role="alert" className="col-span-full text-[13px] text-danger">
+        <p role="alert" className="text-danger font-mono text-[12.5px]">
           {copy.failure}
         </p>
       ) : null}
@@ -163,13 +153,19 @@ type FieldProps = {
 
 function Field({ id, label, error, className, children }: FieldProps) {
   return (
-    <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className={cn("font-mono text-[11.5px] text-muted", error && "text-danger")}>
+    <div className={cn("flex flex-col", className)}>
+      <label
+        htmlFor={id}
+        className={cn("text-muted flex gap-2 font-mono text-[12.5px]", error && "text-danger")}
+      >
+        <span aria-hidden="true" className="text-str font-medium">
+          ›
+        </span>
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-[13px] text-danger">
+        <p id={`${id}-error`} className="text-danger mt-1.5 font-mono text-[12.5px]">
           {error}
         </p>
       ) : null}

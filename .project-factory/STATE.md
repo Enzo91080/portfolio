@@ -1,6 +1,6 @@
 # STATE
 
-**Phase actuelle:** Implementation — lots 0–3/8 terminés
+**Phase actuelle:** Implementation — lots 0–4/8 terminés
 
 **Phases terminées:**
 
@@ -9,6 +9,7 @@
 - UX — sitemap en fichiers, coque desktop/tablette/mobile, parcours en historique git (`ux.md`)
 - Design — maquettes IDE validées (checkpoint C) dans https://claude.ai/artifact/UyuB1tdoNqgsYqXqRGoxam (`design.md`)
 - Backlog — 9 lots ordonnés (`backlog.md`)
+- Lot 4 — sections de l'accueil en fichiers, ancienne DA de l'accueil supprimée
 - Lot 3 — coque IDE branchée sur l'accueil
 - Lot 2 — contenu IDE FR/EN + `lib/ide-files.ts`
 - Lot 1 — polices + tokens IDE (alias transitoires jusqu'au lot 6)
@@ -25,6 +26,6 @@
 
 **Prochaine action:**
 
-- Lot 4 : sections de l'accueil en fichiers (README, projets, about + code, parcours en git log, contact, pied dans l'éditeur, `gutter.tsx`) ; suppression de `components/hero/*` et `components/layout/*` obsolètes.
+- Lot 5 : études de cas (Créneo, WebCMS) et 404 dans la coque IDE, sommaire dans l'explorateur ; suppression de `case-study-header`, `locale-switcher`, `theme-toggle`.
 
 **Dernière mise à jour:** 2026-12-23

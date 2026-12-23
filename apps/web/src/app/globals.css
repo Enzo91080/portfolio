@@ -32,9 +32,6 @@
   --navbg: var(--side);
   --plate: transparent;
   --plate-line: var(--line);
-  --portrait-filter: none;
-  --portrait-from: #242833;
-  --portrait-to: #151821;
   --shadow-float: 0 30px 60px -20px rgb(0 0 0 / 0.5);
 
   /* shadcn/ui semantic aliases, so generated components inherit the system. */
@@ -75,8 +72,6 @@
   color-scheme: light;
 
   --accent-soft: rgb(161 92 0 / 0.12);
-  --portrait-from: #e2e2da;
-  --portrait-to: #f3f3ef;
 }
 
 @theme {
@@ -192,75 +187,18 @@
   padding-inline: clamp(20px, 5vw, 80px);
 }
 
-/* The portrait sliced in five horizontal strata; --strata-gap opens the slits. */
-@utility mask-strata {
-  --strata-mask: repeating-linear-gradient(
-    to bottom,
-    #000 0,
-    #000 calc(20% - var(--strata-gap, 2px)),
-    transparent calc(20% - var(--strata-gap, 2px)),
-    transparent 20%
-  );
-  -webkit-mask-image: var(--strata-mask);
-  mask-image: var(--strata-mask);
-}
-
-/* ——— Hero intro (CSS so it starts on first paint, before hydration) ——— */
-@keyframes intro-portrait {
-  from {
+/* Block caret after the typed hero lead. */
+@keyframes caret-blink {
+  50% {
     opacity: 0;
-    transform: scale(1.04);
-    filter: blur(6px);
-  }
-}
-@keyframes intro-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-@keyframes intro-draw-x {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes intro-draw-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes intro-pop {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-}
-@keyframes intro-slide {
-  from {
-    opacity: 0;
-    transform: translateX(-8px);
   }
 }
 
 @layer components {
+  /* The hero lead stays hidden until TypedLead starts typing it (JS on, motion allowed). */
   @media (prefers-reduced-motion: no-preference) {
-    .intro-portrait {
-      animation: intro-portrait 1.4s var(--ease-soft) backwards;
-    }
-    .intro-rise {
-      animation: intro-rise 0.9s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-draw-x {
-      animation: intro-draw-x 0.9s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-draw-y {
-      animation: intro-draw-y 1.4s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-pop {
-      animation: intro-pop 0.5s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-slide {
-      animation: intro-slide 0.7s var(--ease-soft) var(--intro-delay, 0ms) backwards;
+    html.js [data-typing="pending"] {
+      visibility: hidden;
     }
   }
 

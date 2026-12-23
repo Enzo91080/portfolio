@@ -35,12 +35,13 @@
 
 ## Lot 4 — Sections de l'accueil
 
-- [ ] `readme-section.tsx` + `typed-lead.tsx` + `image-pane.tsx` (remplacent `components/hero/*`, supprimés à la fin du lot).
-- [ ] `projects-section.tsx` restylé (Créneo vedette, WebCMS, `a-venir.md`).
-- [ ] `about-section.tsx` + `code-block.tsx` (compétences en `export const skills`).
-- [ ] `journey-section.tsx` + `git-log.tsx` (graphe, HEAD ambre, branche alternance) ; `journey-timeline.tsx` supprimé.
-- [ ] `contact-section.tsx` restylé en panneau terminal ; `contact-form.tsx` : rendu seulement (prompt `›`, états erreur/envoi/succès/échec), logique et appel API inchangés.
-- [ ] Footer intégré à l'éditeur ; `components/layout/*` obsolètes supprimés.
+- [x] `readme-section.tsx` + `ide/typed-lead.tsx` + `ide/image-pane.tsx` (remplacent `components/hero/*`, supprimés).
+- [x] `projects-section.tsx` restylé (Créneo vedette, WebCMS, `a-venir.md`) + `ide/stack-line.tsx` (stack colorée par couche).
+- [x] `about-section.tsx` + `ide/code-block.tsx` (compétences en `export const skills`, lecture `sr-only`, retour à la ligne au lieu d'un défilement).
+- [x] `journey-section.tsx` + `ide/git-log.tsx` (graphe, HEAD ambre, branche alternance) ; `journey-timeline.tsx` supprimé.
+- [x] `contact-section.tsx` en panneau terminal ; `contact-form.tsx` : rendu seulement (prompt `›`, erreurs, envoi, succès `$ ./contact.sh --send`, échec), logique et appel API inchangés.
+- [x] `ide/file-section.tsx` (gouttière numérotée + titre en commentaire) et `ide/editor-footer.tsx` ; `site-header`, `mobile-menu`, `site-footer` supprimés ; `Button` restylé (rayon 6, mono).
+- Restent jusqu'au lot 5 : `layout/locale-switcher.tsx` et `layout/theme-toggle.tsx` (utilisés par `case-study-header`).
 
 ## Lot 5 — Études de cas & 404
 
