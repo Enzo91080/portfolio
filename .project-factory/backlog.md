@@ -25,12 +25,13 @@
 
 ## Lot 3 — Coque IDE (`components/ide/`)
 
-- [ ] `active-file-provider.tsx` (contexte + `useActiveSection`).
-- [ ] `title-bar.tsx`, `explorer.tsx` (+ repli tablette), `editor-tabs.tsx`, `breadcrumbs.tsx`, `gutter.tsx`.
-- [ ] `status-bar.tsx` : disponibilité, fichier actif, FR/EN (logique de `locale-switcher` déplacée), thème (`useTheme`).
-- [ ] `files-sheet.tsx` : Dialog radix (focus piégé, Échap, fermeture au clic sur un lien).
-- [ ] `ide-shell.tsx` assemblant le tout ; branché sur la page d'accueil à la place de `SiteHeader`/`SiteFooter`.
-- [ ] Contrôle : navigation clavier complète (skip link → explorateur → contenu → status bar), `aria-current` correct au scroll, menu Fichiers à 375 px.
+- [x] `active-file.tsx` (contexte + `useActiveSection`).
+- [x] `title-bar.tsx`, `explorer.tsx` (+ repli tablette 52 px), `editor-header.tsx` (onglets + fil d'Ariane), `file-badge.tsx`, `file-link.tsx`.
+- [x] `status-bar.tsx` : disponibilité, fichier actif, FR/EN (logique extraite dans `hooks/use-locale-switch.ts`), thème (`useTheme`).
+- [x] Menu Fichiers (dans `title-bar.tsx`) : Dialog radix (focus piégé, Échap, fermeture au clic sur un lien puis défilement vers l'ancre).
+- [x] `ide-shell.tsx` assemblant le tout ; branché sur l'accueil à la place de `SiteHeader` (`SiteFooter` reste dans l'éditeur jusqu'au lot 4).
+- [x] Contrôle : ordre de tabulation (skip link → Fichiers/explorateur → contenu → status bar), `aria-current` suit le scroll, menu Fichiers à 375 px, thème clair à 768 px, pas de débordement horizontal.
+- Reporté au lot 4 : `gutter.tsx` (numéros de ligne, dépend des sections).
 
 ## Lot 4 — Sections de l'accueil
 

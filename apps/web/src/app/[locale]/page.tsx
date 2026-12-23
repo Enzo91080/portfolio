@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/hero/hero";
+import { IdeShell } from "@/components/ide/ide-shell";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { JourneySection } from "@/components/sections/journey-section";
@@ -19,13 +19,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const content = getContent(locale);
 
   return (
-    <>
-      <SiteHeader
-        locale={locale}
-        person={content.person}
-        nav={content.nav}
-        a11y={content.a11y}
-      />
+    <IdeShell locale={locale} content={content}>
       <main id="contenu">
         <Hero hero={content.hero} person={content.person} links={content.links} />
         <ProjectsSection projects={content.projects} />
@@ -34,6 +28,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <ContactSection contact={content.contact} email={content.person.email} locale={locale} />
       </main>
       <SiteFooter footer={content.footer} />
-    </>
+    </IdeShell>
   );
 }
