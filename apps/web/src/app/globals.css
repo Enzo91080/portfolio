@@ -1,29 +1,41 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — "Le portrait en couches".
- * Dark ("lumière dans le noir") is the default and lives on :root so the page
- * renders correctly before the theme script runs. Light ("encre sur papier") is a
- * designed theme of its own, not an inversion.
+ * Design tokens — DA « IDE ».
+ * Dark is the default and lives on :root so the page renders correctly before the
+ * theme script runs. Light is a designed theme of its own, not an inversion.
+ * Syntax colours carry meaning (file type, layer, status), never decoration;
+ * amber is the only signal for action and active state. All text pairs pass
+ * WCAG AA (see .project-factory/design.md).
  */
 :root {
-  --bg: #090b10;
-  --surface: #11151d;
-  --ink: #f5f7fa;
-  --muted: #9299a6;
-  --accent: #4d7cfe;
-  --accent-soft: rgb(77 124 254 / 0.16);
-  --line: rgb(245 247 250 / 0.08);
-  --line-strong: rgb(245 247 250 / 0.22);
-  --navbg: rgb(9 11 16 / 0.82);
-  --danger: #f97066;
-  --plate: transparent;
-  --plate-line: rgb(245 247 250 / 0.08);
-  --portrait-filter: grayscale(1) contrast(1.08) brightness(0.86);
-  --portrait-from: #3a404c;
-  --portrait-to: #161a22;
-  --shadow-float: 0 30px 60px -20px rgb(0 0 0 / 0.5);
+  --bg: #0e1015; /* editor */
+  --side: #0a0b0f; /* explorer, title bar, status bar */
+  --surface: #151821; /* panes, screenshots, fields */
+  --hover: #1b1f29;
+  --line: #242833;
+  --line-strong: #353b48;
+  --ink: #e4e7ed; /* 15.4:1 on bg */
+  --muted: #8a92a3; /* 6.1:1 */
+  --comment: #7a8396; /* 5.0:1 */
+  --kw: #ff8fa3;
+  --str: #b5e48c;
+  --fn: #7cc7ff;
+  --num: #ffc46b;
+  --accent: #ffb224; /* 10.5:1 */
+  --on-accent: #0e1015;
+  --danger: var(--kw);
   color-scheme: dark;
+
+  /* Transitional aliases for the previous DA's components — removed in lot 6. */
+  --accent-soft: rgb(255 178 36 / 0.16);
+  --navbg: var(--side);
+  --plate: transparent;
+  --plate-line: var(--line);
+  --portrait-filter: none;
+  --portrait-from: #242833;
+  --portrait-to: #151821;
+  --shadow-float: 0 30px 60px -20px rgb(0 0 0 / 0.5);
 
   /* shadcn/ui semantic aliases, so generated components inherit the system. */
   --background: var(--bg);
@@ -32,53 +44,65 @@
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--bg);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
   --muted-foreground: var(--muted);
   --destructive: var(--danger);
   --border: var(--line);
-  --input: var(--line-strong);
+  --input: var(--line);
   --ring: var(--accent);
-  --radius: 0.625rem;
+  --radius: 0.375rem;
 }
 
 [data-theme="light"] {
-  --bg: #f7f8fa;
+  --bg: #fafaf7;
+  --side: #f3f3ef;
   --surface: #ffffff;
-  --ink: #111318;
-  --muted: #68707d;
-  --accent: #315fea;
-  --accent-soft: rgb(49 95 234 / 0.12);
-  --line: rgb(17 19 24 / 0.08);
-  --line-strong: rgb(17 19 24 / 0.22);
-  --navbg: rgb(247 248 250 / 0.86);
-  --danger: #b42318;
-  --plate: #ffffff;
-  --plate-line: rgb(17 19 24 / 0.08);
-  --portrait-filter: grayscale(0.25) contrast(1.02) saturate(0.85);
-  --portrait-from: #d9dde4;
-  --portrait-to: #aeb4bf;
+  --hover: #eaeae3;
+  --line: #e2e2da;
+  --line-strong: #c9c9bf;
+  --ink: #16181d; /* 17:1 */
+  --muted: #5b6170; /* 5.9:1 */
+  --comment: #626876; /* 5.3:1 */
+  --kw: #b4235a;
+  --str: #3d7a17;
+  --fn: #0b6bb0;
+  --num: #975a00;
+  --accent: #a15c00; /* 5.0:1 */
+  --on-accent: #ffffff;
   color-scheme: light;
+
+  --accent-soft: rgb(161 92 0 / 0.12);
+  --portrait-from: #e2e2da;
+  --portrait-to: #f3f3ef;
 }
 
 @theme {
-  --breakpoint-wide: 68.75rem; /* 1100px — desktop hero & navigation */
+  --breakpoint-wide: 68.75rem; /* 1100px — previous DA's desktop hero & nav (removed in lot 6) */
   --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-side: var(--side);
   --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-hover: var(--hover);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-navbg: var(--navbg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-comment: var(--comment);
+  --color-kw: var(--kw);
+  --color-str: var(--str);
+  --color-fn: var(--fn);
+  --color-num: var(--num);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
+  --color-accent-soft: var(--accent-soft);
+  --color-navbg: var(--navbg);
   --color-plate: var(--plate);
   --color-plate-line: var(--plate-line);
 
@@ -90,9 +114,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* Headings are monospace in this DA; kept as an alias for existing classes. */
+  --font-display: var(--font-mono);
 }
 
 @layer base {
@@ -113,7 +138,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -133,13 +158,13 @@
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
 
   input,

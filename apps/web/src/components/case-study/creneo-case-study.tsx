@@ -270,7 +270,7 @@ function Architecture({ architecture }: { architecture: CreneoContent["architect
                 <span
                   className={cn(
                     "rounded-full px-3.5 py-2",
-                    index === lastStep ? "bg-accent text-white" : "border border-line-strong",
+                    index === lastStep ? "bg-accent text-on-accent" : "border border-line-strong",
                   )}
                 >
                   {step}

@@ -8,13 +8,13 @@ import { cn } from "@/lib/utils";
  * send action, 52 full-width on mobile).
  */
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full font-medium transition-[background-color,border-color,color,filter] duration-200 disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex shrink-0 cursor-pointer items-center rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,filter] duration-200 disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
-        primary: "bg-ink text-bg hover:bg-accent hover:text-white",
-        outline: "border border-line-strong hover:border-accent",
-        accent: "bg-accent text-white hover:text-white hover:brightness-110",
+        primary: "bg-ink text-bg hover:bg-accent hover:text-on-accent",
+        outline: "border-line-strong hover:border-accent border",
+        accent: "bg-accent text-on-accent hover:text-on-accent hover:brightness-110",
       },
       size: {
         default: "h-12 gap-2.5 px-[22px] text-[15px]",
