@@ -1,6 +1,6 @@
 # STATE
 
-**Phase actuelle:** Implementation — lots 0–5/8 terminés
+**Phase actuelle:** Implementation — lots 0–6/8 terminés
 
 **Phases terminées:**
 
@@ -9,6 +9,7 @@
 - UX — sitemap en fichiers, coque desktop/tablette/mobile, parcours en historique git (`ux.md`)
 - Design — maquettes IDE validées (checkpoint C) dans https://claude.ai/artifact/UyuB1tdoNqgsYqXqRGoxam (`design.md`)
 - Backlog — 9 lots ordonnés (`backlog.md`)
+- Lot 6 — nettoyage contenu, CSS et dépendances de l'ancienne DA
 - Lot 5 — études de cas et 404 dans la coque, sommaire, script de thème en ligne
 - Lot 4 — sections de l'accueil en fichiers, ancienne DA de l'accueil supprimée
 - Lot 3 — coque IDE branchée sur l'accueil
@@ -27,6 +28,6 @@
 
 **Prochaine action:**
 
-- Lot 6 : nettoyage — champs de contenu de l'ancienne DA (`hero.layers`, `transition*`, `mobile`, `facts`, `items`…), alias CSS transitoires (`accent-soft`, `navbg`, `plate*`, `shadow-float`, `--breakpoint-wide`, `font-display`), code mort.
+- Lot 7 : QA — Lighthouse (a11y ≥ 95, perf ≥ 90) sur `/fr`, `/en`, études de cas et 404, navigation clavier complète, `prefers-reduced-motion`, contrastes clair/sombre ; test e2e Playwright optionnel (parcours accueil → étude de cas → contact).
 
 **Dernière mise à jour:** 2026-12-23

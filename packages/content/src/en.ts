@@ -13,7 +13,6 @@ export const en: SiteContent = {
     windowTitle: "enzo-aime — portfolio",
     filesNavLabel: "Portfolio files",
     explorerTitle: "Explorer",
-    outlineTitle: "Outline",
     openFilesLabel: "Open files",
     filesButton: "Files",
     filesClose: "Close",
@@ -35,32 +34,19 @@ export const en: SiteContent = {
     ogLocale: "en_US",
   },
   person: {
-    fullName: "Enzo AIME",
     titleLines: ["Enzo", "AIME"],
-    initials: "EA",
     email,
   },
   links,
   a11y: {
     skipToContent: "Skip to content",
-    mainNav: "Main navigation",
     language: "Language",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
     switchToLocale: { fr: "Afficher en français", en: "View in English" },
   },
   nav: {
-    items: [
-      { id: "accueil", label: "Home" },
-      { id: "projets", label: "Work" },
-      { id: "apropos", label: "About" },
-      { id: "parcours", label: "Journey" },
-      { id: "contact", label: "Contact" },
-    ],
     themeNames: { dark: "Dark", light: "Light" },
-    menuOpen: "Menu",
-    menuClose: "Close",
-    menuTitle: "Navigation",
     menuFooter: [email, "Évry-Courcouronnes — available"],
   },
   hero: {
@@ -75,29 +61,11 @@ export const en: SiteContent = {
     ctaCv: "Download my resume",
     ctaContact: "Get in touch",
     availability: "Open to new opportunities — full-time",
-    scrollHint: "Scroll",
-    transitionLabel: "02 — Selected work",
-    transitionTitle: ["Five layers.", "Two real products."],
-    layers: [
-      { number: "01", name: "Frontend", stack: "React · Next.js · TypeScript", mobileName: "Frontend", mobileStack: "React · TS" },
-      { number: "02", name: "API", stack: "REST", mobileName: "API", mobileStack: "REST" },
-      { number: "03", name: "Backend", stack: "Node.js · NestJS", mobileName: "Backend", mobileStack: "Node · Nest" },
-      { number: "04", name: "Database", stack: "PostgreSQL", mobileName: "Data", mobileStack: "PostgreSQL" },
-      { number: "05", name: "DevOps", stack: "Docker · GitLab CI", mobileName: "DevOps", mobileStack: "Docker · CI" },
-    ],
     portrait: {
-      image: {
-        src: "/images/portrait.png",
-        alt: "Portrait of Enzo AIME",
-        width: 1145,
-        height: 1374,
-      },
-      placeholder: "Portrait — neutral background, head and shoulders, side light",
-    },
-    mobile: {
-      meta: ["Full-Stack", "24 y/o", "Évry-Courcouronnes"],
-      description: "Full-Stack developer focused on modern, fast and well-structured web applications.",
-      availability: "Available — full-time",
+      src: "/images/portrait.png",
+      alt: "Portrait of Enzo AIME",
+      width: 1145,
+      height: 1374,
     },
   },
   projects: {
@@ -106,7 +74,6 @@ export const en: SiteContent = {
     summary: "2 live · 1 in progress",
     featured: {
       slug: "creneo",
-      number: "01",
       meta: ["Main project", "SaaS · Booking", "2025"],
       title: "Créneo",
       description:
@@ -123,11 +90,9 @@ export const en: SiteContent = {
       demo: { label: "Live demo", href: "https://creneo.example.com" },
       repository: { label: "Code on GitHub", href: "https://github.com/prenom-nom/creneo" },
       media: { placeholder: "Créneo screenshot — salon calendar (desktop, 1600×1000)" },
-      mobileMedia: { placeholder: "Mobile booking" },
     },
     secondary: {
       slug: "webcms",
-      number: "02",
       meta: ["Work-study", "Internal application"],
       title: "WebCMS",
       subtitle: "Arianespace",
@@ -144,7 +109,6 @@ export const en: SiteContent = {
       captions: ["Anonymised interface — sample data", "Private codebase"],
     },
     upcoming: {
-      number: "03",
       title: "New project",
       status: "In progress — coming soon",
     },
@@ -157,7 +121,6 @@ export const en: SiteContent = {
       highlight: "clear, robust and pleasant to use.",
       after: " I care as much about user experience as about architecture and code quality.",
     },
-    facts: ["24 y/o", "Évry-Courcouronnes area", "French · English"],
     details: [
       { term: "age", value: "24 y/o" },
       { term: "location", value: "Évry-Courcouronnes area" },
@@ -169,10 +132,10 @@ export const en: SiteContent = {
     label: "Skills",
     intro: "Every skill has been used on a real project.",
     groups: [
-      { number: "01", name: "Frontend", items: "TypeScript, React, Next.js, Tailwind CSS", key: "frontend", list: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
-      { number: "02", name: "Backend", items: "Node.js, NestJS, Express, REST", key: "backend", list: ["Node.js", "NestJS", "Express", "REST"] },
-      { number: "03", name: "Data", items: "PostgreSQL, MongoDB, Prisma", key: "data", list: ["PostgreSQL", "MongoDB", "Prisma"] },
-      { number: "04", name: "DevOps", items: "Docker, Git, GitLab CI, Nginx", key: "devops", list: ["Docker", "Git", "GitLab CI", "Nginx"] },
+      { key: "frontend", list: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+      { key: "backend", list: ["Node.js", "NestJS", "Express", "REST"] },
+      { key: "data", list: ["PostgreSQL", "MongoDB", "Prisma"] },
+      { key: "devops", list: ["Docker", "Git", "GitLab CI", "Nginx"] },
     ],
     codeLabel:
       "Skills. Frontend: TypeScript, React, Next.js, Tailwind CSS. Backend: Node.js, NestJS, Express, REST. Data: PostgreSQL, MongoDB, Prisma. DevOps: Docker, Git, GitLab CI, Nginx.",

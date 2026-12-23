@@ -131,7 +131,7 @@ export function ContactForm({ copy, locale, className }: ContactFormProps) {
       </div>
 
       <p className="text-comment text-[13px]">{copy.privacy}</p>
-      <Button type="submit" variant="accent" size="block" disabled={isSubmitting}>
+      <Button type="submit" size="block" disabled={isSubmitting}>
         {isSubmitting ? copy.submitting : copy.submit} <span aria-hidden="true">⏎</span>
       </Button>
       {status === "failed" ? (

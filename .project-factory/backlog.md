@@ -54,8 +54,9 @@
 
 ## Lot 6 — Nettoyage contenu & code mort
 
-- [ ] Retirer de `types.ts`, `fr.ts`, `en.ts` les champs du hero à strates (`layers`, `transition*`, `scrollHint`, `portrait.placeholder`).
-- [ ] Supprimer primitives/hook/composants plus utilisés (`grep` des imports), dépendance `motion` gardée seulement si encore utilisée.
+- [x] Contenu (`types.ts`, `fr.ts`, `en.ts`) : retirés `HeroLayer`/`hero.layers`, `transition*`, `scrollHint`, `hero.mobile`, `nav.items` + `menuOpen/Close/Title`, `a11y.mainNav`, `person.fullName/initials`, `ide.outlineTitle`, numéros de projets, `mobileMedia`, `about.facts`, `skills.groups[].number/name/items` ; `hero.portrait` devient un `ImageAsset` (plus de placeholder).
+- [x] CSS : alias transitoires retirés (`accent-soft`, `navbg`, `plate*`, `shadow-float`, `--breakpoint-wide`, `font-display`) ; alias shadcn gardés (voulus au lot 1, `components.json`).
+- [x] Dépendance `motion` retirée (plus aucun import) ; variante `Button` `accent` (doublon de `primary`) et taille `lg` (inutilisée) retirées.
 
 ## Lot 7 — QA (Phase 8)
 

@@ -26,14 +26,6 @@ export interface Term {
   value: string;
 }
 
-export interface HeroLayer {
-  number: string;
-  name: string;
-  stack: string;
-  mobileName: string;
-  mobileStack: string;
-}
-
 /** Commit shown in the journey's git graph. Hashes and refs are fixed strings, not data. */
 export interface JourneyCommit {
   hash: string;
@@ -48,7 +40,6 @@ export interface IdeChrome {
   windowTitle: string;
   filesNavLabel: string;
   explorerTitle: string;
-  outlineTitle: string;
   openFilesLabel: string;
   filesButton: string;
   filesClose: string;
@@ -165,9 +156,7 @@ export interface SiteContent {
     ogLocale: string;
   };
   person: {
-    fullName: string;
     titleLines: [string, string];
-    initials: string;
     email: string;
   };
   links: {
@@ -177,18 +166,14 @@ export interface SiteContent {
   };
   a11y: {
     skipToContent: string;
-    mainNav: string;
     language: string;
     themeToLight: string;
     themeToDark: string;
     switchToLocale: Record<"fr" | "en", string>;
   };
   nav: {
-    items: { id: SectionId; label: string }[];
     themeNames: { dark: string; light: string };
-    menuOpen: string;
-    menuClose: string;
-    menuTitle: string;
+    /** Lines under the file list of the mobile "Files" sheet. */
     menuFooter: string[];
   };
   hero: {
@@ -204,16 +189,7 @@ export interface SiteContent {
     ctaCv: string;
     ctaContact: string;
     availability: string;
-    scrollHint: string;
-    transitionLabel: string;
-    transitionTitle: [string, string];
-    layers: HeroLayer[];
-    portrait: Media;
-    mobile: {
-      meta: string[];
-      description: string;
-      availability: string;
-    };
+    portrait: ImageAsset;
   };
   projects: {
     label: string;
@@ -221,7 +197,6 @@ export interface SiteContent {
     summary: string;
     featured: {
       slug: ProjectSlug;
-      number: string;
       meta: string[];
       title: string;
       description: string;
@@ -231,11 +206,9 @@ export interface SiteContent {
       demo: ExternalLink;
       repository: ExternalLink;
       media: Media;
-      mobileMedia: Media;
     };
     secondary: {
       slug: ProjectSlug;
-      number: string;
       meta: string[];
       title: string;
       subtitle: string;
@@ -246,7 +219,6 @@ export interface SiteContent {
       captions: [string, string];
     };
     upcoming: {
-      number: string;
       title: string;
       status: string;
     };
@@ -255,8 +227,7 @@ export interface SiteContent {
     label: string;
     title: string;
     text: { before: string; highlight: string; after: string };
-    facts: string[];
-    /** Same facts as key/value pairs for the IDE layout. */
+    /** Key facts, printed as `key value` pairs. */
     details: Term[];
     cvLink: string;
   };
@@ -264,9 +235,6 @@ export interface SiteContent {
     label: string;
     intro: string;
     groups: {
-      number: string;
-      name: string;
-      items: string;
       /** Object key in the `skills` code block (identifier, not translated prose). */
       key: string;
       list: string[];

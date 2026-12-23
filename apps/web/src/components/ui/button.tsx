@@ -14,11 +14,9 @@ const buttonVariants = cva(
       variant: {
         primary: "border-accent bg-accent text-on-accent hover:text-on-accent hover:brightness-110",
         outline: "border-line text-ink hover:border-muted hover:text-ink",
-        accent: "border-accent bg-accent text-on-accent hover:text-on-accent hover:brightness-110",
       },
       size: {
         default: "h-11 px-[18px] text-[13.5px] max-md:h-12 max-md:flex-auto max-md:justify-center",
-        lg: "h-12 px-6 text-[14px]",
         block: "h-12 w-full justify-center text-[14px]",
       },
     },

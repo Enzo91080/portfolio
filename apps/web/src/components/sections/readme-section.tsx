@@ -16,8 +16,6 @@ type ReadmeSectionProps = {
  * Below 1024px the portrait drops under the name instead of beside the text.
  */
 export function ReadmeSection({ hero, person, cvHref, imagePane }: ReadmeSectionProps) {
-  const portrait = hero.portrait.image;
-
   return (
     <FileSection id="accueil" firstLine={1} label={hero.ariaLabel}>
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:grid-rows-[auto_1fr]">
@@ -30,15 +28,13 @@ export function ReadmeSection({ hero, person, cvHref, imagePane }: ReadmeSection
           </h1>
         </div>
 
-        {portrait ? (
-          <ImagePane
-            image={portrait}
-            previewLabel={imagePane.preview}
-            meta={imagePane.meta}
-            sizes="(min-width: 1024px) 30vw, (min-width: 768px) 360px, 100vw"
-            className="md:max-w-[360px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none"
-          />
-        ) : null}
+        <ImagePane
+          image={hero.portrait}
+          previewLabel={imagePane.preview}
+          meta={imagePane.meta}
+          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 360px, 100vw"
+          className="md:max-w-[360px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none"
+        />
 
         <div>
           <p className="text-fn font-mono text-[15px] font-medium">{`<${hero.role} />`}</p>
