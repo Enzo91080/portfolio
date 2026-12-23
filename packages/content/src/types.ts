@@ -34,6 +34,30 @@ export interface HeroLayer {
   mobileStack: string;
 }
 
+/** Commit shown in the journey's git graph. Hashes and refs are fixed strings, not data. */
+export interface JourneyCommit {
+  hash: string;
+  lane: "main" | "branch";
+  /** Refs printed beside the hash, e.g. "HEAD → main" or a branch name. */
+  refs?: string[];
+  tag?: string;
+}
+
+/** Shell of the IDE art direction: every label the editor chrome needs. */
+export interface IdeChrome {
+  windowTitle: string;
+  filesNavLabel: string;
+  explorerTitle: string;
+  outlineTitle: string;
+  openFilesLabel: string;
+  filesButton: string;
+  filesClose: string;
+  statusBarLabel: string;
+  status: { branch: string; availability: string; encoding: string };
+  imagePane: { preview: string; meta: string };
+  notFound: { title: string; body: string; back: string };
+}
+
 export interface TitledText {
   title: string;
   body: string;
@@ -131,6 +155,7 @@ export interface WebcmsCaseStudy extends CaseStudyBase {
 export type CaseStudy = CreneoCaseStudy | WebcmsCaseStudy;
 
 export interface SiteContent {
+  ide: IdeChrome;
   caseStudyChrome: CaseStudyChrome;
   caseStudies: { creneo: CreneoCaseStudy; webcms: WebcmsCaseStudy };
   meta: {
@@ -168,6 +193,10 @@ export interface SiteContent {
   hero: {
     ariaLabel: string;
     meta: string[];
+    /** Rendered as a self-closing tag: <role />. */
+    role: string;
+    /** Short stack chips under the description. */
+    stack: string[];
     lead: string;
     description: string;
     ctaProjects: string;
@@ -187,6 +216,7 @@ export interface SiteContent {
   };
   projects: {
     label: string;
+    title: string;
     summary: string;
     featured: {
       slug: ProjectSlug;
@@ -195,6 +225,7 @@ export interface SiteContent {
       title: string;
       description: string;
       details: Term[];
+      status: string;
       caseStudyCta: string;
       demo: ExternalLink;
       repository: ExternalLink;
@@ -221,24 +252,41 @@ export interface SiteContent {
   };
   about: {
     label: string;
+    title: string;
     text: { before: string; highlight: string; after: string };
     facts: string[];
+    /** Same facts as key/value pairs for the IDE layout. */
+    details: Term[];
     cvLink: string;
   };
   skills: {
     label: string;
     intro: string;
-    groups: { number: string; name: string; items: string }[];
+    groups: {
+      number: string;
+      name: string;
+      items: string;
+      /** Object key in the `skills` code block (identifier, not translated prose). */
+      key: string;
+      list: string[];
+    }[];
+    /** Plain-language reading of the code block for assistive technology. */
+    codeLabel: string;
   };
   journey: {
     label: string;
+    /** Shell command echoed beside the label. */
+    command: string;
     titleLines: [string, string];
     steps: {
       period: string;
       title: string;
       current?: boolean;
       caseStudy?: { slug: ProjectSlug; label: string };
+      commit: JourneyCommit;
     }[];
+    /** Merge commit drawn where the work-study branch rejoins main. */
+    merge: { hash: string; period: string; message: string; branch: string };
   };
   certifications: {
     label: string;

@@ -9,6 +9,23 @@ const links = {
 };
 
 export const en: SiteContent = {
+  ide: {
+    windowTitle: "enzo-aime — portfolio",
+    filesNavLabel: "Portfolio files",
+    explorerTitle: "Explorer",
+    outlineTitle: "Outline",
+    openFilesLabel: "Open files",
+    filesButton: "Files",
+    filesClose: "Close",
+    statusBarLabel: "Status bar",
+    status: { branch: "main", availability: "available — full-time", encoding: "UTF-8" },
+    imagePane: { preview: "preview", meta: "1145 × 1374 · PNG" },
+    notFound: {
+      title: "File not found",
+      body: "This file does not exist or has been moved.",
+      back: "Open README.md",
+    },
+  },
   caseStudyChrome: caseStudyChromeEn,
   caseStudies: { creneo: creneoEn, webcms: webcmsEn },
   meta: {
@@ -49,6 +66,8 @@ export const en: SiteContent = {
   hero: {
     ariaLabel: "Introduction",
     meta: ["Full-Stack Developer", "24 y/o", "Évry-Courcouronnes area, France"],
+    role: "Full-Stack Developer",
+    stack: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
     lead: "I build complete web applications, from the first idea to deployment.",
     description:
       "Full-Stack developer based near Évry-Courcouronnes, focused on modern, fast and well-structured web applications.",
@@ -83,6 +102,7 @@ export const en: SiteContent = {
   },
   projects: {
     label: "02 — Selected work",
+    title: "Two real products, in production.",
     summary: "2 live · 1 in progress",
     featured: {
       slug: "creneo",
@@ -98,6 +118,7 @@ export const en: SiteContent = {
           value: "React · TypeScript · Node.js · Express · MongoDB · Docker · Nginx · GitLab CI",
         },
       ],
+      status: "live",
       caseStudyCta: "Read the case study",
       demo: { label: "Live demo", href: "https://creneo.example.com" },
       repository: { label: "Code on GitHub", href: "https://github.com/prenom-nom/creneo" },
@@ -130,41 +151,53 @@ export const en: SiteContent = {
   },
   about: {
     label: "03 — About",
+    title: "The need first, the code second.",
     text: {
       before: "Junior Full-Stack developer, I enjoy turning a concrete need into an application that is ",
       highlight: "clear, robust and pleasant to use.",
       after: " I care as much about user experience as about architecture and code quality.",
     },
     facts: ["24 y/o", "Évry-Courcouronnes area", "French · English"],
+    details: [
+      { term: "age", value: "24 y/o" },
+      { term: "location", value: "Évry-Courcouronnes area" },
+      { term: "languages", value: "French · English" },
+    ],
     cvLink: "Resume (PDF)",
   },
   skills: {
     label: "Skills",
-    intro: "The same layers as the hero architecture — each one used on a real project.",
+    intro: "Every skill has been used on a real project.",
     groups: [
-      { number: "01", name: "Frontend", items: "TypeScript, React, Next.js, Tailwind CSS" },
-      { number: "02", name: "Backend", items: "Node.js, NestJS, Express, REST" },
-      { number: "03", name: "Data", items: "PostgreSQL, MongoDB, Prisma" },
-      { number: "04", name: "DevOps", items: "Docker, Git, GitLab CI, Nginx" },
+      { number: "01", name: "Frontend", items: "TypeScript, React, Next.js, Tailwind CSS", key: "frontend", list: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+      { number: "02", name: "Backend", items: "Node.js, NestJS, Express, REST", key: "backend", list: ["Node.js", "NestJS", "Express", "REST"] },
+      { number: "03", name: "Data", items: "PostgreSQL, MongoDB, Prisma", key: "data", list: ["PostgreSQL", "MongoDB", "Prisma"] },
+      { number: "04", name: "DevOps", items: "Docker, Git, GitLab CI, Nginx", key: "devops", list: ["Docker", "Git", "GitLab CI", "Nginx"] },
     ],
+    codeLabel:
+      "Skills. Frontend: TypeScript, React, Next.js, Tailwind CSS. Backend: Node.js, NestJS, Express, REST. Data: PostgreSQL, MongoDB, Prisma. DevOps: Docker, Git, GitLab CI, Nginx.",
   },
   journey: {
     label: "04 — Journey",
+    command: "git log --graph",
     titleLines: ["Four years,", "one trajectory."],
     steps: [
-      { period: "2022", title: "First projects and web development" },
-      { period: "2022 — 2024", title: "Level 6 certification — Cloud Campus" },
+      { period: "2022", title: "First projects and web development", commit: { hash: "0d1c3a8", lane: "main" } },
+      { period: "2022 — 2024", title: "Level 6 certification — Cloud Campus", commit: { hash: "2b6f9d4", lane: "main", tag: "level-6" } },
       {
         period: "2024 — 2026",
+        commit: { hash: "4e8a21f", lane: "branch", refs: ["work-study/arianespace"] },
         title: "Full-Stack developer, work-study — Arianespace",
         caseStudy: { slug: "webcms", label: "See the WebCMS case study" },
       },
       {
         period: "Today",
+        commit: { hash: "a1f9e2c", lane: "main", refs: ["HEAD → main"] },
         title: "Personal projects and new professional opportunities",
         current: true,
       },
     ],
+    merge: { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "work-study/arianespace" },
   },
   certifications: {
     label: "Degrees & certifications",

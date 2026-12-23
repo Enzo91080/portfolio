@@ -1,6 +1,6 @@
 # STATE
 
-**Phase actuelle:** Implementation — lots 0–1/8 terminés
+**Phase actuelle:** Implementation — lots 0–2/8 terminés
 
 **Phases terminées:**
 
@@ -9,6 +9,7 @@
 - UX — sitemap en fichiers, coque desktop/tablette/mobile, parcours en historique git (`ux.md`)
 - Design — maquettes IDE validées (checkpoint C) dans https://claude.ai/artifact/UyuB1tdoNqgsYqXqRGoxam (`design.md`)
 - Backlog — 9 lots ordonnés (`backlog.md`)
+- Lot 2 — contenu IDE FR/EN + `lib/ide-files.ts`
 - Lot 1 — polices + tokens IDE (alias transitoires jusqu'au lot 6)
 - Lot 0 — branche `feat/ide-redesign`, base lint/typecheck/build verte (`progress.md`)
 - Architecture — stack/API/DB inchangées ; nouvelle coque `components/ide/`, tokens et polices réécrits, types de contenu ajustés (`architecture.md`, `data-model.md`, `api.md`)
@@ -17,10 +18,12 @@
 
 **Blocages:**
 
+- Avant production : CV PDF, URLs LinkedIn/GitHub/démo réelles, captures (voir backlog « Données réelles »)
+
 - aucun (note : `format:check` déjà rouge sur `main`, préexistant)
 
 **Prochaine action:**
 
-- Lot 2 : contenu (types `ide`, `hero.role`, `hero.stack`, `skills.code`, `journey.steps[].commit` ; FR/EN ; `lib/ide-files.ts`), puis lots 3→6.
+- Lot 3 : coque IDE (`components/ide/`) branchée sur l'accueil — lire d'abord la doc Next 16 embarquée (`apps/web/AGENTS.md`).
 
 **Dernière mise à jour:** 2026-12-23

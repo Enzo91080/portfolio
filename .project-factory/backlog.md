@@ -19,9 +19,9 @@
 
 ## Lot 2 — Contenu
 
-- [ ] `packages/content/src/types.ts` : ajouter `ide`, `hero.role`, `hero.stack`, `skills.code`, `journey.steps[].commit` ; garder les anciens champs le temps de la migration.
-- [ ] `fr.ts` / `en.ts` : remplir les nouveaux champs (textes des maquettes ; EN traduit).
-- [ ] `apps/web/src/lib/ide-files.ts` : arbre de fichiers typé (sections, études de cas, CV, `a-venir.md`).
+- [x] `packages/content/src/types.ts` : ajouter `ide`, `hero.role`, `hero.stack`, `skills.code`, `journey.steps[].commit` ; garder les anciens champs le temps de la migration.
+- [x] `fr.ts` / `en.ts` : remplir les nouveaux champs (textes des maquettes ; EN traduit).
+- [x] `apps/web/src/lib/ide-files.ts` : arbre de fichiers typé (sections, études de cas, CV, `a-venir.md`).
 
 ## Lot 3 — Coque IDE (`components/ide/`)
 
@@ -59,6 +59,14 @@
 - [ ] Accessibilité : passe `ecc:a11y-architect` + Lighthouse (cible ≥ 95) ; contrastes des deux thèmes ; `prefers-reduced-motion`.
 - [ ] Performance : Lighthouse mobile ≥ 90, poids JS client de la coque, LCP portrait.
 - [ ] Décision tests automatisés : proposer un smoke test Playwright (rendu accueil + navigation + formulaire) si Enzo le souhaite.
+
+## Données réelles à fournir par Enzo (bloquant avant mise en production)
+
+- [ ] CV PDF : `apps/web/public/cv/` est vide alors que le site pointe vers `/cv/prenom-nom-cv.pdf` (FR) et `/cv/prenom-nom-resume.pdf` (EN) → lien 404, déjà le cas en ligne.
+- [ ] URL LinkedIn réelle (actuellement `linkedin.com/in/prenom-nom`).
+- [ ] URL GitHub réelle (actuellement `github.com/prenom-nom`) et dépôt Créneo.
+- [ ] URL de démo Créneo (actuellement `creneo.example.com`).
+- [ ] Captures d'écran Créneo / WebCMS (emplacements vides dans la maquette et le site).
 
 ## Lot 8 — Sécurité & livraison (Phases 9–11)
 

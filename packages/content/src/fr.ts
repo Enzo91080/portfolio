@@ -9,6 +9,23 @@ const links = {
 };
 
 export const fr: SiteContent = {
+  ide: {
+    windowTitle: "enzo-aime — portfolio",
+    filesNavLabel: "Fichiers du portfolio",
+    explorerTitle: "Explorateur",
+    outlineTitle: "Sommaire",
+    openFilesLabel: "Fichiers ouverts",
+    filesButton: "Fichiers",
+    filesClose: "Fermer",
+    statusBarLabel: "Barre d’état",
+    status: { branch: "main", availability: "disponible — CDI", encoding: "UTF-8" },
+    imagePane: { preview: "aperçu", meta: "1145 × 1374 · PNG" },
+    notFound: {
+      title: "Fichier introuvable",
+      body: "Ce fichier n’existe pas ou a été déplacé.",
+      back: "Ouvrir README.md",
+    },
+  },
   caseStudyChrome: caseStudyChromeFr,
   caseStudies: { creneo: creneoFr, webcms: webcmsFr },
   meta: {
@@ -40,7 +57,7 @@ export const fr: SiteContent = {
       { id: "parcours", label: "Parcours" },
       { id: "contact", label: "Contact" },
     ],
-    themeNames: { dark: "Dark", light: "Light" },
+    themeNames: { dark: "Sombre", light: "Clair" },
     menuOpen: "Menu",
     menuClose: "Fermer",
     menuTitle: "Navigation",
@@ -49,6 +66,8 @@ export const fr: SiteContent = {
   hero: {
     ariaLabel: "Présentation",
     meta: ["Développeur Full-Stack", "24 ans", "Région d’Évry-Courcouronnes"],
+    role: "Développeur Full-Stack",
+    stack: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
     lead: "Je conçois des applications web complètes, de l’idée jusqu’au déploiement.",
     description:
       "Développeur Full-Stack basé dans la région d’Évry-Courcouronnes, spécialisé dans la création d’applications web modernes, performantes et bien structurées.",
@@ -84,6 +103,7 @@ export const fr: SiteContent = {
   },
   projects: {
     label: "02 — Projets sélectionnés",
+    title: "Deux produits réels, en production.",
     summary: "2 en ligne · 1 en préparation",
     featured: {
       slug: "creneo",
@@ -99,6 +119,7 @@ export const fr: SiteContent = {
           value: "React · TypeScript · Node.js · Express · MongoDB · Docker · Nginx · GitLab CI",
         },
       ],
+      status: "en ligne",
       caseStudyCta: "Lire l’étude de cas",
       demo: { label: "Démo en ligne", href: "https://creneo.example.com" },
       repository: { label: "Code sur GitHub", href: "https://github.com/prenom-nom/creneo" },
@@ -131,6 +152,7 @@ export const fr: SiteContent = {
   },
   about: {
     label: "03 — À propos",
+    title: "Le besoin d’abord, le code ensuite.",
     text: {
       before: "Développeur Full-Stack junior, j’aime transformer un besoin concret en application ",
       highlight: "claire, robuste et agréable à utiliser.",
@@ -138,35 +160,46 @@ export const fr: SiteContent = {
         " Je m’intéresse autant à l’expérience utilisateur qu’à l’architecture et à la qualité du code.",
     },
     facts: ["24 ans", "Région d’Évry-Courcouronnes", "Français · Anglais"],
+    details: [
+      { term: "âge", value: "24 ans" },
+      { term: "lieu", value: "Région d’Évry-Courcouronnes" },
+      { term: "langues", value: "Français · Anglais" },
+    ],
     cvLink: "CV en PDF",
   },
   skills: {
     label: "Compétences",
-    intro: "Les mêmes couches que l’architecture du hero — chacune utilisée sur un projet réel.",
+    intro: "Chaque compétence a servi sur un projet réel.",
     groups: [
-      { number: "01", name: "Frontend", items: "TypeScript, React, Next.js, Tailwind CSS" },
-      { number: "02", name: "Backend", items: "Node.js, NestJS, Express, REST" },
-      { number: "03", name: "Data", items: "PostgreSQL, MongoDB, Prisma" },
-      { number: "04", name: "DevOps", items: "Docker, Git, GitLab CI, Nginx" },
+      { number: "01", name: "Frontend", items: "TypeScript, React, Next.js, Tailwind CSS", key: "frontend", list: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+      { number: "02", name: "Backend", items: "Node.js, NestJS, Express, REST", key: "backend", list: ["Node.js", "NestJS", "Express", "REST"] },
+      { number: "03", name: "Data", items: "PostgreSQL, MongoDB, Prisma", key: "data", list: ["PostgreSQL", "MongoDB", "Prisma"] },
+      { number: "04", name: "DevOps", items: "Docker, Git, GitLab CI, Nginx", key: "devops", list: ["Docker", "Git", "GitLab CI", "Nginx"] },
     ],
+    codeLabel:
+      "Compétences. Frontend : TypeScript, React, Next.js, Tailwind CSS. Backend : Node.js, NestJS, Express, REST. Données : PostgreSQL, MongoDB, Prisma. DevOps : Docker, Git, GitLab CI, Nginx.",
   },
   journey: {
     label: "04 — Parcours",
+    command: "git log --graph",
     titleLines: ["Quatre ans,", "une trajectoire."],
     steps: [
-      { period: "2022", title: "Premiers projets et développement web" },
-      { period: "2022 — 2024", title: "Certification niveau 6 — Cloud Campus" },
+      { period: "2022", title: "Premiers projets et développement web", commit: { hash: "0d1c3a8", lane: "main" } },
+      { period: "2022 — 2024", title: "Certification niveau 6 — Cloud Campus", commit: { hash: "2b6f9d4", lane: "main", tag: "niveau-6" } },
       {
         period: "2024 — 2026",
+        commit: { hash: "4e8a21f", lane: "branch", refs: ["alternance/arianespace"] },
         title: "Développeur Full-Stack en alternance — Arianespace",
         caseStudy: { slug: "webcms", label: "Voir l’étude de cas WebCMS" },
       },
       {
         period: "Aujourd’hui",
+        commit: { hash: "a1f9e2c", lane: "main", refs: ["HEAD → main"] },
         title: "Projets personnels et nouvelles opportunités professionnelles",
         current: true,
       },
     ],
+    merge: { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "alternance/arianespace" },
   },
   certifications: {
     label: "Diplômes & certifications",
