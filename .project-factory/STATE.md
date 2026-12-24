@@ -1,6 +1,6 @@
 # STATE
 
-**Phase actuelle:** Implementation — lots 0–7/8 terminés
+**Phase actuelle:** Implementation — lot 8 en cours (revues faites, PR ouverte)
 
 **Phases terminées:**
 
@@ -9,6 +9,7 @@
 - UX — sitemap en fichiers, coque desktop/tablette/mobile, parcours en historique git (`ux.md`)
 - Design — maquettes IDE validées (checkpoint C) dans https://claude.ai/artifact/UyuB1tdoNqgsYqXqRGoxam (`design.md`)
 - Backlog — 9 lots ordonnés (`backlog.md`)
+- Lot 8 (partiel) — revues sécurité et code corrigées, `next` 16.4.5, README
 - Lot 7 — QA : Lighthouse 100 a11y/BP/SEO, LCP mobile 1,7 s, favicon et contraste gouttière corrigés
 - Lot 6 — nettoyage contenu, CSS et dépendances de l'ancienne DA
 - Lot 5 — études de cas et 404 dans la coque, sommaire, script de thème en ligne
@@ -29,6 +30,6 @@
 
 **Prochaine action:**
 
-- Lot 8 : revue sécurité + code, README, push → preview Vercel → PR ; merge sur `main` (= prod) seulement avec accord explicite. Données réelles (CV, liens, captures) toujours requises avant prod.
+- Validation visuelle par Enzo sur la preview Vercel de la PR ; fournir données réelles (CV, LinkedIn/GitHub, démo, captures) ; puis merge sur `main` (= prod) uniquement sur confirmation explicite, et contrôle post-déploiement.
 
 **Dernière mise à jour:** 2026-12-23

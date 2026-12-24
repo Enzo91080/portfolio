@@ -76,12 +76,16 @@
 
 ## Lot 8 — Sécurité & livraison (Phases 9–11)
 
-- [ ] Revue `ecc:security-reviewer` du diff (aucun secret côté web, liens externes `rel="noopener noreferrer"`, honeypot conservé).
-- [ ] Revue `ecc:code-reviewer` / `ecc:react-reviewer` avant merge.
-- [ ] Mise à jour README (section DA).
+- [x] Revue `ecc:security-reviewer` : aucune faille introduite par la branche (pas de secret, aucun `target="_blank"`, honeypot + zod conservés, script de thème sans donnée utilisateur). Préexistant corrigé : `next` 16.3.8 → 16.4.5 (GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr, GHSA-p3m5-59mp-jv5r).
+- [x] Revue `ecc:react-reviewer` : 2 moyens + 3 mineurs, tous corrigés (décalage du lead tapé, section active après saut d'ancre, `scroll-padding-bottom`, première frame de frappe, code mort).
+- [x] Mise à jour README (coque éditeur, tokens, thème).
 - [ ] Push de la branche → preview Vercel ; validation visuelle par Enzo sur la preview (envoi du formulaire testé en local, CORS).
 - [ ] PR vers `main` ; merge = mise en production Vercel à la même URL (action externe : confirmation explicite d'Enzo).
 - [ ] Contrôle post-déploiement : `/fr`, `/en`, ancres, études de cas, envoi réel du formulaire, Lighthouse en production ; rollback Vercel prêt si besoin.
+
+## Suivi sécurité (PR séparée, hors refonte)
+
+- [ ] Dépendances API/outillage signalées par `pnpm audit` (préexistant) : `multer` ≥ 2.5.0, `body-parser` ≥ 2.4.0, `zod` ≥ 4.6.6, `cross-spawn`, `effect`, `pnpm` ≥ 12.10.0, `fast-uri`, `minimatch`, `qs`, `semver`.
 
 ## Reporté (hors refonte)
 
