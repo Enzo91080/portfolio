@@ -3,9 +3,9 @@ import type { SiteContent } from "./types.js";
 
 const email = "enzo.aime91@gmail.com";
 const links = {
-  cv: "/cv/prenom-nom-resume.pdf",
-  linkedin: "https://www.linkedin.com/in/prenom-nom",
-  github: "https://github.com/prenom-nom",
+  cv: "/cv/enzo-aime-cv.pdf",
+  linkedin: "https://www.linkedin.com/in/enzo-aime91/",
+  github: "https://github.com/Enzo91080",
 };
 
 export const en: SiteContent = {
