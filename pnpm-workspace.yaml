@@ -28,3 +28,15 @@ minimumReleaseAgeExclude:
   - next-intl@4.14.9
   - turbo@2.11.7
   - use-intl@4.14.9
+
+# Security floors for transitive dependencies (pnpm audit), same major only.
+overrides:
+  body-parser@2: ^2.4.0
+  qs@6: ^6.16.1
+  cross-spawn@7: ^7.1.1
+  effect@3: ^3.22.1
+  mysql2@3: ^3.25.0
+  fast-uri@3: ^3.1.9
+  semver@6: ^6.3.2
+  semver@7: ^7.8.6
+  zod@4: ^4.6.7
