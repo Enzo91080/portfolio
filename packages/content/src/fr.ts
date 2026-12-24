@@ -147,10 +147,15 @@ export const fr: SiteContent = {
     titleLines: ["Quatre ans,", "une trajectoire."],
     steps: [
       { period: "2022", title: "Premiers projets et développement web", commit: { hash: "0d1c3a8", lane: "main" } },
+      {
+        period: "2022 — 2024",
+        commit: { hash: "5b2e7c9", lane: "branch", branch: "alternance/prezevent", refs: ["alternance/prezevent"] },
+        title: "Développeur Web Full-Stack en alternance — Prezevent",
+      },
       { period: "2022 — 2024", title: "Certification niveau 6 — Cloud Campus", commit: { hash: "2b6f9d4", lane: "main", tag: "niveau-6" } },
       {
         period: "2024 — 2026",
-        commit: { hash: "4e8a21f", lane: "branch", refs: ["alternance/arianespace"] },
+        commit: { hash: "4e8a21f", lane: "branch", branch: "alternance/arianespace", refs: ["alternance/arianespace"] },
         title: "Développeur Full-Stack en alternance — Arianespace",
         caseStudy: { slug: "webcms", label: "Voir l’étude de cas WebCMS" },
       },
@@ -161,7 +166,10 @@ export const fr: SiteContent = {
         current: true,
       },
     ],
-    merge: { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "alternance/arianespace" },
+    merges: [
+      { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "alternance/arianespace" },
+      { hash: "9e4f1a6", period: "2024", message: "Merge branch", branch: "alternance/prezevent" },
+    ],
   },
   certifications: {
     label: "Diplômes & certifications",
