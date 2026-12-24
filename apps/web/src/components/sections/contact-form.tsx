@@ -147,13 +147,12 @@ type FieldProps = {
   id: string;
   label: string;
   error?: string;
-  className?: string;
   children: ReactNode;
 };
 
-function Field({ id, label, error, className, children }: FieldProps) {
+function Field({ id, label, error, children }: FieldProps) {
   return (
-    <div className={cn("flex flex-col", className)}>
+    <div className="flex flex-col">
       <label
         htmlFor={id}
         className={cn("text-muted flex gap-2 font-mono text-[12.5px]", error && "text-danger")}

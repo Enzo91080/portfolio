@@ -40,7 +40,7 @@ export function ReadmeSection({ hero, person, cvHref, imagePane }: ReadmeSection
           <p className="text-fn font-mono text-[15px] font-medium">{`<${hero.role} />`}</p>
           <TypedLead
             text={hero.lead}
-            className="mt-7 min-h-[2.6em] max-w-[30ch] font-mono text-[length:clamp(22px,2vw,28px)] leading-[1.3] font-medium tracking-[-0.025em]"
+            className="mt-7 max-w-[30ch] font-mono text-[length:clamp(22px,2vw,28px)] leading-[1.3] font-medium tracking-[-0.025em]"
           />
           <p className="text-muted mt-5 max-w-[64ch] text-pretty">{hero.description}</p>
           <ul className="mt-6 flex flex-wrap gap-2">

@@ -6,23 +6,12 @@ type MediaFrameProps = {
   media: Media;
   sizes: string;
   className?: string;
-  /** Lift on hover (−6px), the only hover motion allowed on project visuals. */
-  lift?: boolean;
 };
 
-/**
- * Screenshot frame: surface background, 1px hairline, radius set by caller
- * (10–12 product, 18 phone, 4 institutional).
- */
-export function MediaFrame({ media, sizes, className, lift = false }: MediaFrameProps) {
+/** Screenshot frame: surface background and 1px hairline; radius set by caller. */
+export function MediaFrame({ media, sizes, className }: MediaFrameProps) {
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden border border-line bg-surface",
-        lift && "transition-transform duration-[600ms] ease-soft hover:-translate-y-1.5",
-        className,
-      )}
-    >
+    <div className={cn("border-line bg-surface relative overflow-hidden border", className)}>
       {media.image ? (
         <Image
           src={media.image.src}
@@ -43,7 +32,7 @@ function MediaPlaceholder({ label }: { label: string }) {
     <div
       role="img"
       aria-label={label}
-      className="absolute inset-0 grid place-items-center p-4 text-center font-mono text-[11px] leading-snug text-muted"
+      className="text-muted absolute inset-0 grid place-items-center p-4 text-center font-mono text-[11px] leading-snug"
     >
       <span aria-hidden="true" className="max-w-[32ch]">
         {label}

@@ -36,7 +36,8 @@ export function TypedLead({ text, className }: TypedLeadProps) {
 
     const start = performance.now();
     const tick = (now: number) => {
-      const count = Math.ceil(((now - start) / TYPING_MS) * text.length);
+      // A frame timestamp can precede `start`: clamp, or slice(0, -n) shows it all.
+      const count = Math.max(0, Math.ceil(((now - start) / TYPING_MS) * text.length));
       if (count >= text.length) {
         finish();
         return;
@@ -62,12 +63,17 @@ export function TypedLead({ text, className }: TypedLeadProps) {
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" data-typing={phase}>
         {shown === null ? text : text.slice(0, shown)}
-        <span
-          className={cn(
-            "bg-accent ml-1 inline-block h-[1.05em] w-[0.55em] align-[-0.15em]",
-            "motion-safe:animate-[caret-blink_1s_steps(1)_infinite]",
-          )}
-        />
+        {/* Zero-width anchor: the caret never changes where lines wrap. */}
+        <span className="relative">
+          <span
+            className={cn(
+              "bg-accent absolute top-[0.05em] left-1 h-[1.05em] w-[0.55em]",
+              "motion-safe:animate-[caret-blink_1s_steps(1)_infinite]",
+            )}
+          />
+        </span>
+        {/* The untyped rest keeps its space, so nothing below moves while typing. */}
+        {shown === null ? null : <span className="invisible">{text.slice(shown)}</span>}
       </span>
     </p>
   );

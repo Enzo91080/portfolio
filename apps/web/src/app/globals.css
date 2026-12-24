@@ -106,11 +106,14 @@
     /* Anchors land below the sticky chrome: 52px title bar on phones,
        36px title + 38px tabs + 30px breadcrumb from 768px. */
     scroll-padding-top: 52px;
+    /* Keep focused elements clear of the fixed status bar. */
+    scroll-padding-bottom: 44px;
   }
 
   @media (min-width: 48rem) {
     html {
       scroll-padding-top: 104px;
+      scroll-padding-bottom: 28px;
     }
   }
 
