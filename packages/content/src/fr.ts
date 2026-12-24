@@ -160,6 +160,11 @@ export const fr: SiteContent = {
         caseStudy: { slug: "webcms", label: "Voir l’étude de cas WebCMS" },
       },
       {
+        period: "2024 — 2026",
+        title: "Expert en développement logiciel — Niveau 7 — Ynov Campus",
+        commit: { hash: "8d5a3f2", lane: "main", tag: "niveau-7" },
+      },
+      {
         period: "Aujourd’hui",
         commit: { hash: "a1f9e2c", lane: "main", refs: ["HEAD → main"] },
         title: "Projets personnels et nouvelles opportunités professionnelles",
@@ -174,6 +179,11 @@ export const fr: SiteContent = {
   certifications: {
     label: "Diplômes & certifications",
     items: [
+      {
+        title: "Expert en développement logiciel — Niveau 7 (RNCP 39583)",
+        issuer: "Ynov Campus",
+        period: "2024 — 2026",
+      },
       {
         title: "Certification professionnelle — Niveau 6",
         issuer: "Cloud Campus",

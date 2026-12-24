@@ -159,6 +159,11 @@ export const en: SiteContent = {
         caseStudy: { slug: "webcms", label: "See the WebCMS case study" },
       },
       {
+        period: "2024 — 2026",
+        title: "Software development expert, level 7 — Ynov Campus",
+        commit: { hash: "8d5a3f2", lane: "main", tag: "level-7" },
+      },
+      {
         period: "Today",
         commit: { hash: "a1f9e2c", lane: "main", refs: ["HEAD → main"] },
         title: "Personal projects and new professional opportunities",
@@ -173,6 +178,11 @@ export const en: SiteContent = {
   certifications: {
     label: "Degrees & certifications",
     items: [
+      {
+        title: "Software development expert — Level 7 (master’s equivalent)",
+        issuer: "Ynov Campus",
+        period: "2024 — 2026",
+      },
       {
         title: "Professional certification — Level 6 (bachelor’s equivalent)",
         issuer: "Cloud Campus",
