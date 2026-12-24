@@ -3,9 +3,9 @@ import type { SiteContent } from "./types.js";
 
 const email = "enzo.aime91@gmail.com";
 const links = {
-  cv: "/cv/prenom-nom-resume.pdf",
-  linkedin: "https://www.linkedin.com/in/prenom-nom",
-  github: "https://github.com/prenom-nom",
+  cv: "/cv/enzo-aime-cv.pdf",
+  linkedin: "https://www.linkedin.com/in/enzo-aime91/",
+  github: "https://github.com/Enzo91080",
 };
 
 export const en: SiteContent = {
@@ -146,12 +146,22 @@ export const en: SiteContent = {
     titleLines: ["Four years,", "one trajectory."],
     steps: [
       { period: "2022", title: "First projects and web development", commit: { hash: "0d1c3a8", lane: "main" } },
+      {
+        period: "2022 — 2024",
+        commit: { hash: "5b2e7c9", lane: "branch", branch: "work-study/prezevent", refs: ["work-study/prezevent"] },
+        title: "Full-Stack web developer, work-study — Prezevent",
+      },
       { period: "2022 — 2024", title: "Level 6 certification — Cloud Campus", commit: { hash: "2b6f9d4", lane: "main", tag: "level-6" } },
       {
         period: "2024 — 2026",
-        commit: { hash: "4e8a21f", lane: "branch", refs: ["work-study/arianespace"] },
+        commit: { hash: "4e8a21f", lane: "branch", branch: "work-study/arianespace", refs: ["work-study/arianespace"] },
         title: "Full-Stack developer, work-study — Arianespace",
         caseStudy: { slug: "webcms", label: "See the WebCMS case study" },
+      },
+      {
+        period: "2024 — 2026",
+        title: "Software development expert, level 7 — Ynov Campus",
+        commit: { hash: "8d5a3f2", lane: "main", tag: "level-7" },
       },
       {
         period: "Today",
@@ -160,11 +170,19 @@ export const en: SiteContent = {
         current: true,
       },
     ],
-    merge: { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "work-study/arianespace" },
+    merges: [
+      { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "work-study/arianespace" },
+      { hash: "9e4f1a6", period: "2024", message: "Merge branch", branch: "work-study/prezevent" },
+    ],
   },
   certifications: {
     label: "Degrees & certifications",
     items: [
+      {
+        title: "Software development expert — Level 7 (master’s equivalent)",
+        issuer: "Ynov Campus",
+        period: "2024 — 2026",
+      },
       {
         title: "Professional certification — Level 6 (bachelor’s equivalent)",
         issuer: "Cloud Campus",

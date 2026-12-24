@@ -30,6 +30,8 @@ export interface Term {
 export interface JourneyCommit {
   hash: string;
   lane: "main" | "branch";
+  /** Branch name for commits on the branch lane; matches one of `journey.merges`. */
+  branch?: string;
   /** Refs printed beside the hash, e.g. "HEAD → main" or a branch name. */
   refs?: string[];
   tag?: string;
@@ -254,8 +256,8 @@ export interface SiteContent {
       caseStudy?: { slug: ProjectSlug; label: string };
       commit: JourneyCommit;
     }[];
-    /** Merge commit drawn where the work-study branch rejoins main. */
-    merge: { hash: string; period: string; message: string; branch: string };
+    /** Merge commits drawn where each work-study branch rejoins main. */
+    merges: { hash: string; period: string; message: string; branch: string }[];
   };
   certifications: {
     label: string;

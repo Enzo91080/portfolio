@@ -5,22 +5,27 @@ import { cn } from "@/lib/utils";
 type Journey = SiteContent["journey"];
 type Step = Journey["steps"][number];
 
-type Row = { kind: "step"; step: Step; join: boolean } | { kind: "merge"; merge: Journey["merge"] };
+type Merge = Journey["merges"][number];
+type Row = { kind: "step"; step: Step; join: boolean } | { kind: "merge"; merge: Merge };
 
 /**
- * Newest commit first, like `git log`. The merge commit sits right above the
- * branch commits; the first main commit below the branch draws the fork-off.
+ * Newest commit first, like `git log`. Each branch's merge commit sits right
+ * above its newest commit; the first main commit below a branch draws the
+ * fork-off.
  */
 function buildRows(journey: Journey): Row[] {
-  const newestFirst = [...journey.steps].reverse();
-  const firstBranch = newestFirst.findIndex((step) => step.commit.lane === "branch");
-  const lastBranch = newestFirst.findLastIndex((step) => step.commit.lane === "branch");
-
   const rows: Row[] = [];
-  newestFirst.forEach((step, index) => {
-    if (index === firstBranch) rows.push({ kind: "merge", merge: journey.merge });
-    rows.push({ kind: "step", step, join: firstBranch !== -1 && index === lastBranch + 1 });
-  });
+  let previous: string | undefined;
+
+  for (const step of [...journey.steps].reverse()) {
+    const branch = step.commit.lane === "branch" ? step.commit.branch : undefined;
+    if (branch !== undefined && branch !== previous) {
+      const merge = journey.merges.find((candidate) => candidate.branch === branch);
+      if (merge) rows.push({ kind: "merge", merge });
+    }
+    rows.push({ kind: "step", step, join: previous !== undefined && branch === undefined });
+    previous = branch;
+  }
   return rows;
 }
 
@@ -65,7 +70,7 @@ function RefLabel({ value }: { value: string }) {
   return <span className={cn("font-medium", isHead ? "text-accent" : "text-fn")}>({value})</span>;
 }
 
-/** The journey as a `git log --graph`: main lane, work-study branch, amber HEAD. */
+/** The journey as a `git log --graph`: main lane, work-study branches, amber HEAD. */
 export function GitLog({ journey }: { journey: Journey }) {
   const rows = buildRows(journey);
 

@@ -3,9 +3,9 @@ import type { SiteContent } from "./types.js";
 
 const email = "enzo.aime91@gmail.com";
 const links = {
-  cv: "/cv/prenom-nom-cv.pdf",
-  linkedin: "https://www.linkedin.com/in/prenom-nom",
-  github: "https://github.com/prenom-nom",
+  cv: "/cv/enzo-aime-cv.pdf",
+  linkedin: "https://www.linkedin.com/in/enzo-aime91/",
+  github: "https://github.com/Enzo91080",
 };
 
 export const fr: SiteContent = {
@@ -147,12 +147,22 @@ export const fr: SiteContent = {
     titleLines: ["Quatre ans,", "une trajectoire."],
     steps: [
       { period: "2022", title: "Premiers projets et développement web", commit: { hash: "0d1c3a8", lane: "main" } },
+      {
+        period: "2022 — 2024",
+        commit: { hash: "5b2e7c9", lane: "branch", branch: "alternance/prezevent", refs: ["alternance/prezevent"] },
+        title: "Développeur Web Full-Stack en alternance — Prezevent",
+      },
       { period: "2022 — 2024", title: "Certification niveau 6 — Cloud Campus", commit: { hash: "2b6f9d4", lane: "main", tag: "niveau-6" } },
       {
         period: "2024 — 2026",
-        commit: { hash: "4e8a21f", lane: "branch", refs: ["alternance/arianespace"] },
+        commit: { hash: "4e8a21f", lane: "branch", branch: "alternance/arianespace", refs: ["alternance/arianespace"] },
         title: "Développeur Full-Stack en alternance — Arianespace",
         caseStudy: { slug: "webcms", label: "Voir l’étude de cas WebCMS" },
+      },
+      {
+        period: "2024 — 2026",
+        title: "Expert en développement logiciel — Niveau 7 — Ynov Campus",
+        commit: { hash: "8d5a3f2", lane: "main", tag: "niveau-7" },
       },
       {
         period: "Aujourd’hui",
@@ -161,11 +171,19 @@ export const fr: SiteContent = {
         current: true,
       },
     ],
-    merge: { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "alternance/arianespace" },
+    merges: [
+      { hash: "7c3d0b1", period: "2026", message: "Merge branch", branch: "alternance/arianespace" },
+      { hash: "9e4f1a6", period: "2024", message: "Merge branch", branch: "alternance/prezevent" },
+    ],
   },
   certifications: {
     label: "Diplômes & certifications",
     items: [
+      {
+        title: "Expert en développement logiciel — Niveau 7 (RNCP 39583)",
+        issuer: "Ynov Campus",
+        period: "2024 — 2026",
+      },
       {
         title: "Certification professionnelle — Niveau 6",
         issuer: "Cloud Campus",
