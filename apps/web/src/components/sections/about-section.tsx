@@ -1,5 +1,7 @@
 import type { SiteContent } from "@portfolio/content";
-import { Reveal } from "@/components/primitives/reveal";
+import { CodeBlock, Token } from "@/components/ide/code-block";
+import { FileSection, SectionHeading } from "@/components/ide/file-section";
+import { Button } from "@/components/ui/button";
 
 type AboutSectionProps = {
   about: SiteContent["about"];
@@ -7,54 +9,66 @@ type AboutSectionProps = {
   cvHref: string;
 };
 
-/** Short professional statement, then skills grouped by the hero's layers — no gauges. */
+/** about.tsx: a short statement and key facts, then the skills as an `export const`. */
 export function AboutSection({ about, skills, cvHref }: AboutSectionProps) {
+  const keyWidth = Math.max(...skills.groups.map((group) => group.key.length)) + 1;
+
   return (
-    <section
-      id="apropos"
-      aria-labelledby="apropos-title"
-      className="container-site py-[clamp(48px,8vw,120px)]"
-    >
-      <Reveal className="flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-8">
-        <h2 id="apropos-title" className="flex-[1_1_200px] font-mono text-[12px] font-normal text-muted">
-          {about.label}
-        </h2>
-        <div className="flex-[3_1_480px]">
-          <p className="text-pretty font-display text-[length:clamp(26px,3.2vw,46px)] font-medium leading-[1.18] tracking-[-0.03em]">
-            {about.text.before}
-            <span className="text-accent">{about.text.highlight}</span>
-            {about.text.after}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 font-mono text-[12.5px] text-muted">
-            {about.facts.map((fact) => (
-              <span key={fact}>{fact}</span>
-            ))}
-            <a href={cvHref} download className="border-b border-line-strong text-ink">
-              {about.cvLink} <span aria-hidden="true">↓</span>
-            </a>
+    <FileSection id="apropos" firstLine={145} labelledBy="apropos-title">
+      <div className="max-w-[960px]">
+        <SectionHeading id="apropos-title" comment={about.label} title={about.title} />
+
+        <div className="mt-8 grid gap-12 2xl:grid-cols-2">
+          <div>
+            <p className="text-muted m-0 font-mono text-[length:clamp(20px,1.9vw,26px)] leading-[1.4] font-medium tracking-[-0.02em] text-pretty">
+              {about.text.before}
+              <strong className="text-ink font-bold">{about.text.highlight}</strong>
+              {about.text.after}
+            </p>
+            <dl className="mt-7 grid grid-cols-[90px_1fr] gap-x-3 gap-y-1.5 font-mono text-[13px]">
+              {about.details.map((detail) => (
+                <div key={detail.term} className="contents">
+                  <dt className="text-comment">{detail.term}</dt>
+                  <dd className={/^\d/.test(detail.value) ? "text-num m-0" : "text-str m-0"}>
+                    {detail.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6">
+              <Button asChild variant="outline">
+                <a href={cvHref} download>
+                  {about.cvLink} <span aria-hidden="true">↓</span>
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-comment mb-3 font-mono text-[13px] font-normal">
+              <span className="sr-only">{skills.label} — </span>
+              {`// ${skills.intro}`}
+            </h3>
+            <CodeBlock label={skills.codeLabel}>
+              <Token kind="kw">export const</Token> <Token kind="fn">skills</Token> = {"{\n"}
+              {skills.groups.map((group) => (
+                <span key={group.key}>
+                  {`  ${`${group.key}:`.padEnd(keyWidth)} [`}
+                  {group.list.map((item, index) => (
+                    <span key={item}>
+                      {index > 0 ? ", " : null}
+                      <Token kind="str">{`"${item}"`}</Token>
+                    </span>
+                  ))}
+                  {"],\n"}
+                </span>
+              ))}
+              {"} "}
+              <Token kind="kw">as const</Token>;
+            </CodeBlock>
           </div>
         </div>
-      </Reveal>
-
-      <Reveal className="mt-[clamp(80px,10vw,160px)] flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-8">
-        <div className="flex-[1_1_200px]">
-          <h3 className="font-mono text-[12px] font-normal text-muted">{skills.label}</h3>
-          <p className="mt-3 max-w-[28ch] text-[14px] text-muted">{skills.intro}</p>
-        </div>
-        <ul className="grid flex-[3_1_480px] grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] content-start gap-x-12">
-          {skills.groups.map((group) => (
-            <li key={group.number} className="flex items-baseline gap-5 border-t border-line-strong py-5">
-              <span className="font-mono text-[11px] text-muted">{group.number}</span>
-              <div>
-                <div className="font-display text-[22px] font-semibold tracking-[-0.02em]">
-                  {group.name}
-                </div>
-                <div className="mt-1.5 text-[15px] text-muted">{group.items}</div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </section>
+      </div>
+    </FileSection>
   );
 }

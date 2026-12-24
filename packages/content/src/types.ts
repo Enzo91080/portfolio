@@ -26,12 +26,27 @@ export interface Term {
   value: string;
 }
 
-export interface HeroLayer {
-  number: string;
-  name: string;
-  stack: string;
-  mobileName: string;
-  mobileStack: string;
+/** Commit shown in the journey's git graph. Hashes and refs are fixed strings, not data. */
+export interface JourneyCommit {
+  hash: string;
+  lane: "main" | "branch";
+  /** Refs printed beside the hash, e.g. "HEAD → main" or a branch name. */
+  refs?: string[];
+  tag?: string;
+}
+
+/** Shell of the IDE art direction: every label the editor chrome needs. */
+export interface IdeChrome {
+  windowTitle: string;
+  filesNavLabel: string;
+  explorerTitle: string;
+  openFilesLabel: string;
+  filesButton: string;
+  filesClose: string;
+  statusBarLabel: string;
+  status: { branch: string; availability: string; encoding: string };
+  imagePane: { preview: string; meta: string };
+  notFound: { title: string; body: string; back: string };
 }
 
 export interface TitledText {
@@ -74,6 +89,7 @@ export interface CreneoCaseStudy extends CaseStudyBase {
   };
   features: {
     label: string;
+    title: string;
     agenda: TitledText & { media: Media };
     booking: TitledText & { media: [Media, Media, Media] };
     services: TitledText & { media: Media };
@@ -89,10 +105,10 @@ export interface CreneoCaseStudy extends CaseStudyBase {
     pipelineLabel: string;
     pipeline: string[];
   };
-  decisions: { label: string; items: Term[] };
+  decisions: { label: string; title: string; items: Term[] };
   challenges: { label: string; title: string; items: TitledText[] };
-  gallery: { label: string; wide: Media; items: Media[] };
-  outcome: { label: string; items: TitledText[] };
+  gallery: { label: string; title: string; wide: Media; items: Media[] };
+  outcome: { label: string; title: string; items: TitledText[] };
 }
 
 export interface WebcmsCaseStudy extends CaseStudyBase {
@@ -131,6 +147,7 @@ export interface WebcmsCaseStudy extends CaseStudyBase {
 export type CaseStudy = CreneoCaseStudy | WebcmsCaseStudy;
 
 export interface SiteContent {
+  ide: IdeChrome;
   caseStudyChrome: CaseStudyChrome;
   caseStudies: { creneo: CreneoCaseStudy; webcms: WebcmsCaseStudy };
   meta: {
@@ -139,9 +156,7 @@ export interface SiteContent {
     ogLocale: string;
   };
   person: {
-    fullName: string;
     titleLines: [string, string];
-    initials: string;
     email: string;
   };
   links: {
@@ -151,59 +166,49 @@ export interface SiteContent {
   };
   a11y: {
     skipToContent: string;
-    mainNav: string;
     language: string;
     themeToLight: string;
     themeToDark: string;
     switchToLocale: Record<"fr" | "en", string>;
   };
   nav: {
-    items: { id: SectionId; label: string }[];
     themeNames: { dark: string; light: string };
-    menuOpen: string;
-    menuClose: string;
-    menuTitle: string;
+    /** Lines under the file list of the mobile "Files" sheet. */
     menuFooter: string[];
   };
   hero: {
     ariaLabel: string;
     meta: string[];
+    /** Rendered as a self-closing tag: <role />. */
+    role: string;
+    /** Short stack chips under the description. */
+    stack: string[];
     lead: string;
     description: string;
     ctaProjects: string;
     ctaCv: string;
     ctaContact: string;
     availability: string;
-    scrollHint: string;
-    transitionLabel: string;
-    transitionTitle: [string, string];
-    layers: HeroLayer[];
-    portrait: Media;
-    mobile: {
-      meta: string[];
-      description: string;
-      availability: string;
-    };
+    portrait: ImageAsset;
   };
   projects: {
     label: string;
+    title: string;
     summary: string;
     featured: {
       slug: ProjectSlug;
-      number: string;
       meta: string[];
       title: string;
       description: string;
       details: Term[];
+      status: string;
       caseStudyCta: string;
       demo: ExternalLink;
       repository: ExternalLink;
       media: Media;
-      mobileMedia: Media;
     };
     secondary: {
       slug: ProjectSlug;
-      number: string;
       meta: string[];
       title: string;
       subtitle: string;
@@ -214,31 +219,43 @@ export interface SiteContent {
       captions: [string, string];
     };
     upcoming: {
-      number: string;
       title: string;
       status: string;
     };
   };
   about: {
     label: string;
+    title: string;
     text: { before: string; highlight: string; after: string };
-    facts: string[];
+    /** Key facts, printed as `key value` pairs. */
+    details: Term[];
     cvLink: string;
   };
   skills: {
     label: string;
     intro: string;
-    groups: { number: string; name: string; items: string }[];
+    groups: {
+      /** Object key in the `skills` code block (identifier, not translated prose). */
+      key: string;
+      list: string[];
+    }[];
+    /** Plain-language reading of the code block for assistive technology. */
+    codeLabel: string;
   };
   journey: {
     label: string;
+    /** Shell command echoed beside the label. */
+    command: string;
     titleLines: [string, string];
     steps: {
       period: string;
       title: string;
       current?: boolean;
       caseStudy?: { slug: ProjectSlug; label: string };
+      commit: JourneyCommit;
     }[];
+    /** Merge commit drawn where the work-study branch rejoins main. */
+    merge: { hash: string; period: string; message: string; branch: string };
   };
   certifications: {
     label: string;

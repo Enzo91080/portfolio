@@ -52,6 +52,7 @@ export const creneoFr: CreneoCaseStudy = {
   },
   features: {
     label: "03 — Fonctionnalités principales",
+    title: "Ce que l’institut utilise chaque jour.",
     agenda: {
       title: "Agenda partagé",
       body: "Vue jour / semaine par employée, glisser-déposer des rendez-vous, détection des conflits en temps réel.",
@@ -94,6 +95,7 @@ export const creneoFr: CreneoCaseStudy = {
   },
   decisions: {
     label: "05 — Choix techniques",
+    title: "Chaque outil a une raison d’être là.",
     items: [
       {
         term: "React + TypeScript",
@@ -149,6 +151,7 @@ export const creneoFr: CreneoCaseStudy = {
   },
   gallery: {
     label: "07 — Galerie",
+    title: "L’interface, de près.",
     wide: { placeholder: "Vue large — agenda du jour" },
     items: [
       { placeholder: "Détail — rendez-vous" },
@@ -158,6 +161,7 @@ export const creneoFr: CreneoCaseStudy = {
   },
   outcome: {
     label: "08 — Résultat",
+    title: "De l’idée à la production.",
     items: [
       {
         title: "Ce que j’ai construit",

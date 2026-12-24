@@ -19,5 +19,3 @@ export function useMediaQuery(query: string): boolean {
     () => false,
   );
 }
-
-export const WIDE_QUERY = "(min-width: 1100px)";

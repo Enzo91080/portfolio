@@ -1,155 +1,182 @@
-import type { SiteContent } from "@portfolio/content";
+import type { SiteContent, Term } from "@portfolio/content";
+import { FileSection, SectionHeading } from "@/components/ide/file-section";
+import { StackLine } from "@/components/ide/stack-line";
 import { MediaFrame } from "@/components/primitives/media-frame";
-import { MetaList } from "@/components/primitives/mono-label";
-import { Reveal } from "@/components/primitives/reveal";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { caseStudyFiles, filePath, upcomingFile } from "@/lib/ide-files";
 
 type Projects = SiteContent["projects"];
+type SkillGroups = SiteContent["skills"]["groups"];
 
-/** Asymmetric compositions, no card grid: Créneo as a product poster, WebCMS institutional. */
-export function ProjectsSection({ projects }: { projects: Projects }) {
+type ProjectsSectionProps = {
+  projects: Projects;
+  skillGroups: SkillGroups;
+};
+
+/** projets/: Créneo as the featured file, WebCMS beside its screenshot, a placeholder to come. */
+export function ProjectsSection({ projects, skillGroups }: ProjectsSectionProps) {
   return (
-    <section
-      id="projets"
-      aria-labelledby="projets-title"
-      className="container-site pb-[clamp(64px,8vw,120px)] pt-[clamp(64px,10vw,140px)]"
-    >
-      <div className="flex items-baseline justify-between gap-4 border-t border-line-strong pt-4 font-mono text-[12px] text-muted">
-        <h2 id="projets-title" className="font-normal">
-          {projects.label}
-        </h2>
-        <span>{projects.summary}</span>
-      </div>
+    <FileSection id="projets" firstLine={49} labelledBy="projets-title">
+      <div className="max-w-[960px]">
+        <SectionHeading id="projets-title" comment={projects.label} title={projects.title} />
+        <p className="text-comment mt-3 font-mono text-[13px]">{`// ${projects.summary}`}</p>
 
-      <FeaturedProject project={projects.featured} />
-      <SecondaryProject project={projects.secondary} />
-      <UpcomingProject project={projects.upcoming} />
-    </section>
+        <div className="border-line mt-10 border-t">
+          <FeaturedProject project={projects.featured} skillGroups={skillGroups} />
+          <SecondaryProject project={projects.secondary} skillGroups={skillGroups} />
+          <p className="text-comment flex flex-wrap justify-between gap-3 py-7 font-mono text-[13px]">
+            <span>
+              <span aria-hidden="true" className="text-fn font-bold">
+                md&nbsp;&nbsp;
+              </span>
+              {`${filePath(upcomingFile)} — ${projects.upcoming.title}`}
+            </span>
+            <span>{projects.upcoming.status}</span>
+          </p>
+        </div>
+      </div>
+    </FileSection>
   );
 }
 
-function FeaturedProject({ project }: { project: Projects["featured"] }) {
+function FileLine({ path, meta, status }: { path: string; meta: string[]; status?: string }) {
+  return (
+    <p className="text-comment flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-[12.5px]">
+      <span className="text-fn group-hover:text-accent text-[14px] font-medium transition-colors">
+        {path}
+      </span>
+      <span>{meta.join(" · ")}</span>
+      {status ? (
+        <span className="text-str rounded border border-current px-2 py-[3px] text-[11px] font-medium">
+          {status}
+        </span>
+      ) : null}
+    </p>
+  );
+}
+
+function Details({ details, skillGroups }: { details: Term[]; skillGroups: SkillGroups }) {
+  return (
+    <dl className="mt-5 grid gap-x-5 gap-y-0.5 text-[14.5px] md:grid-cols-[110px_1fr] md:gap-y-2.5">
+      {details.map((detail) => (
+        <div key={detail.term} className="contents">
+          <dt className="text-comment font-mono text-[12px] leading-[1.9]">{detail.term}</dt>
+          <dd className="m-0 max-md:mb-2.5">
+            {detail.value.includes(" · ") ? (
+              <StackLine value={detail.value} groups={skillGroups} />
+            ) : (
+              detail.value
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const shotClass =
+  "transition-transform duration-300 ease-soft group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0";
+
+function FeaturedProject({
+  project,
+  skillGroups,
+}: {
+  project: Projects["featured"];
+  skillGroups: SkillGroups;
+}) {
   const titleId = `t-${project.slug}`;
   return (
-    <Reveal as="article" aria-labelledby={titleId} className="mt-[clamp(48px,7vw,96px)]">
-      <MetaList accentFirst={project.number} items={project.meta} />
-      <h3
-        id={titleId}
-        className="pointer-events-none relative z-[2] mt-2 font-display text-[length:clamp(84px,17vw,264px)] font-extrabold leading-[0.8] tracking-[-0.06em]"
-      >
-        {project.title}
-      </h3>
-
-      <div className="relative ml-auto mt-[clamp(-64px,-3.6vw,-20px)] w-[min(100%,80%)]">
+    <article aria-labelledby={titleId} className="group border-line grid gap-7 border-b py-10">
+      <FileLine
+        path={filePath(caseStudyFiles[project.slug])}
+        meta={project.meta}
+        status={project.status}
+      />
+      <div className={shotClass}>
         <MediaFrame
           media={project.media}
-          sizes="(min-width: 1440px) 1024px, 80vw"
-          lift
-          className="aspect-[16/10] rounded-[10px]"
-        />
-        <MediaFrame
-          media={project.mobileMedia}
-          sizes="190px"
-          className="absolute -bottom-12 left-[clamp(-120px,-6vw,-12px)] z-[3] aspect-[9/19] w-[clamp(96px,13vw,190px)] rounded-[18px] border-line-strong shadow-[var(--shadow-float)]"
+          sizes="(min-width: 1024px) 960px, 100vw"
+          className="aspect-[16/10] rounded-md"
         />
       </div>
+      <div className="grid gap-10 lg:grid-cols-2">
+        <div>
+          <h3
+            id={titleId}
+            className="font-mono text-[length:clamp(40px,5vw,72px)] leading-[0.95] font-extrabold tracking-[-0.06em]"
+          >
+            {project.title}
+          </h3>
+          <p className="text-muted mt-4 max-w-[64ch] text-pretty">{project.description}</p>
+        </div>
+        <div>
+          <Details details={project.details} skillGroups={skillGroups} />
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Button asChild>
+              <Link href={{ pathname: "/projets/[slug]", params: { slug: project.slug } }}>
+                {project.caseStudyCta} <span aria-hidden="true">→</span>
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={project.demo.href}>
+                {project.demo.label} <span aria-hidden="true">↗</span>
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={project.repository.href}>
+                {project.repository.label} <span aria-hidden="true">↗</span>
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-      <div className="mt-[clamp(80px,8vw,112px)] flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-10 pl-[clamp(0px,14vw,220px)]">
-        <p className="flex-[2_1_320px] text-pretty font-display text-[length:clamp(20px,1.8vw,26px)] font-medium leading-[1.35] tracking-[-0.015em]">
-          {project.description}
-        </p>
-        <dl className="grid flex-[1_1_200px] content-start gap-3.5 text-[14px]">
-          {project.details.map((detail) => (
-            <div key={detail.term}>
-              <dt className="font-mono text-[11px] text-muted">{detail.term}</dt>
-              <dd className="mt-0.5">{detail.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="flex flex-[1_1_200px] flex-col items-start gap-1">
-          <Button asChild>
+function SecondaryProject({
+  project,
+  skillGroups,
+}: {
+  project: Projects["secondary"];
+  skillGroups: SkillGroups;
+}) {
+  const titleId = `t-${project.slug}`;
+  return (
+    <article
+      aria-labelledby={titleId}
+      className="group border-line grid gap-10 border-b py-10 lg:grid-cols-2"
+    >
+      <div>
+        <FileLine path={filePath(caseStudyFiles[project.slug])} meta={project.meta} />
+        <h3
+          id={titleId}
+          className="mt-2.5 font-mono text-[length:clamp(34px,3.6vw,52px)] leading-[0.95] font-extrabold tracking-[-0.06em]"
+        >
+          {project.title}
+        </h3>
+        <p className="text-muted mt-1.5 font-mono text-[14px]">{`— ${project.subtitle}`}</p>
+        <p className="text-muted mt-4 max-w-[64ch] text-pretty">{project.description}</p>
+        <Details details={project.details} skillGroups={skillGroups} />
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          <Button asChild variant="outline">
             <Link href={{ pathname: "/projets/[slug]", params: { slug: project.slug } }}>
               {project.caseStudyCta} <span aria-hidden="true">→</span>
             </Link>
           </Button>
-          <a href={project.demo.href} className="pb-1 pt-3 text-[15px]">
-            {project.demo.label} <span aria-hidden="true">↗</span>
-          </a>
-          <a href={project.repository.href} className="py-1 text-[15px]">
-            {project.repository.label} <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
-    </Reveal>
-  );
-}
-
-function SecondaryProject({ project }: { project: Projects["secondary"] }) {
-  const titleId = `t-${project.slug}`;
-  const lastDetail = project.details.length - 1;
-  return (
-    <Reveal
-      as="article"
-      aria-labelledby={titleId}
-      className="mt-[clamp(96px,12vw,180px)] flex flex-wrap-reverse gap-x-[clamp(32px,5vw,80px)] gap-y-12 border-t border-line pt-8"
-    >
-      <div className="flex flex-[5_1_340px] flex-col">
-        <MetaList accentFirst={project.number} items={project.meta} />
-        <h3
-          id={titleId}
-          className="mt-5 font-display text-[length:clamp(48px,5.4vw,80px)] font-bold leading-[0.95] tracking-[-0.045em]"
-        >
-          {project.title}
-          <span className="mt-2.5 block text-[0.42em] font-medium tracking-[-0.02em] text-muted">
-            {project.subtitle}
-          </span>
-        </h3>
-        <p className="mt-6 max-w-[44ch] text-pretty text-[16px] text-muted">{project.description}</p>
-        <dl className="mt-8 text-[14px]">
-          {project.details.map((detail, index) => (
-            <div
-              key={detail.term}
-              className={cn(
-                "grid grid-cols-[120px_1fr] gap-4 border-t border-line py-3",
-                index === lastDetail && "border-b",
-              )}
-            >
-              <dt className="font-mono text-[11.5px] text-muted">{detail.term}</dt>
-              <dd>{detail.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <Button asChild variant="outline" className="mt-8 self-start">
-          <Link href={{ pathname: "/projets/[slug]", params: { slug: project.slug } }}>
-            {project.caseStudyCta} <span aria-hidden="true">→</span>
-          </Link>
-        </Button>
-      </div>
-
-      <div className="flex-[7_1_420px]">
-        <MediaFrame
-          media={project.media}
-          sizes="(min-width: 1100px) 55vw, 100vw"
-          lift
-          className="aspect-[16/10] rounded-[4px]"
-        />
-        <div className="mt-3 flex justify-between gap-4 font-mono text-[11px] text-muted">
-          <span>{project.captions[0]}</span>
-          <span>{project.captions[1]}</span>
+      <div>
+        <div className={shotClass}>
+          <MediaFrame
+            media={project.media}
+            sizes="(min-width: 1024px) 460px, 100vw"
+            className="aspect-[4/3] rounded-md"
+          />
         </div>
+        <p className="text-comment mt-2.5 font-mono text-[12px]">{`// ${project.captions.join(" · ")}`}</p>
       </div>
-    </Reveal>
-  );
-}
-
-function UpcomingProject({ project }: { project: Projects["upcoming"] }) {
-  return (
-    <div className="mt-[clamp(72px,9vw,128px)] flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-dashed border-line-strong py-6">
-      <span className="font-mono text-[12px] text-muted">{project.number}</span>
-      <span className="font-display text-[22px] font-semibold tracking-[-0.02em]">{project.title}</span>
-      <span className="text-[15px] text-muted">{project.status}</span>
-    </div>
+    </article>
   );
 }

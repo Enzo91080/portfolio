@@ -1,24 +1,19 @@
-import { Geist_Mono, Inter, Manrope } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 
-export const manrope = Manrope({
+/** Structure, headings, UI and code. */
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-manrope",
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-export const inter = Inter({
+/** Long-form reading: paragraphs, project descriptions, case studies. */
+export const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  variable: "--font-plex-sans",
   display: "swap",
 });
 
-export const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
-export const fontVariables = `${manrope.variable} ${inter.variable} ${geistMono.variable}`;
+export const fontVariables = `${jetbrainsMono.variable} ${plexSans.variable}`;

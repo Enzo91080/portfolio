@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — "Le portrait en couches".
- * Dark ("lumière dans le noir") is the default and lives on :root so the page
- * renders correctly before the theme script runs. Light ("encre sur papier") is a
- * designed theme of its own, not an inversion.
+ * Design tokens — DA « IDE ».
+ * Dark is the default and lives on :root so the page renders correctly before the
+ * theme script runs. Light is a designed theme of its own, not an inversion.
+ * Syntax colours carry meaning (file type, layer, status), never decoration;
+ * amber is the only signal for action and active state. All text pairs pass
+ * WCAG AA (see .project-factory/design.md).
  */
 :root {
-  --bg: #090b10;
-  --surface: #11151d;
-  --ink: #f5f7fa;
-  --muted: #9299a6;
-  --accent: #4d7cfe;
-  --accent-soft: rgb(77 124 254 / 0.16);
-  --line: rgb(245 247 250 / 0.08);
-  --line-strong: rgb(245 247 250 / 0.22);
-  --navbg: rgb(9 11 16 / 0.82);
-  --danger: #f97066;
-  --plate: transparent;
-  --plate-line: rgb(245 247 250 / 0.08);
-  --portrait-filter: grayscale(1) contrast(1.08) brightness(0.86);
-  --portrait-from: #3a404c;
-  --portrait-to: #161a22;
-  --shadow-float: 0 30px 60px -20px rgb(0 0 0 / 0.5);
+  --bg: #0e1015; /* editor */
+  --side: #0a0b0f; /* explorer, title bar, status bar */
+  --surface: #151821; /* panes, screenshots, fields */
+  --hover: #1b1f29;
+  --line: #242833;
+  --line-strong: #353b48;
+  --ink: #e4e7ed; /* 15.4:1 on bg */
+  --muted: #8a92a3; /* 6.1:1 */
+  --comment: #7a8396; /* 5.0:1 */
+  --kw: #ff8fa3;
+  --str: #b5e48c;
+  --fn: #7cc7ff;
+  --num: #ffc46b;
+  --accent: #ffb224; /* 10.5:1 */
+  --on-accent: #0e1015;
+  --danger: var(--kw);
   color-scheme: dark;
 
   /* shadcn/ui semantic aliases, so generated components inherit the system. */
@@ -32,55 +34,58 @@
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--bg);
+  --primary: var(--accent);
+  --primary-foreground: var(--on-accent);
   --secondary: var(--surface);
   --secondary-foreground: var(--ink);
   --muted-foreground: var(--muted);
   --destructive: var(--danger);
   --border: var(--line);
-  --input: var(--line-strong);
+  --input: var(--line);
   --ring: var(--accent);
-  --radius: 0.625rem;
+  --radius: 0.375rem;
 }
 
 [data-theme="light"] {
-  --bg: #f7f8fa;
+  --bg: #fafaf7;
+  --side: #f3f3ef;
   --surface: #ffffff;
-  --ink: #111318;
-  --muted: #68707d;
-  --accent: #315fea;
-  --accent-soft: rgb(49 95 234 / 0.12);
-  --line: rgb(17 19 24 / 0.08);
-  --line-strong: rgb(17 19 24 / 0.22);
-  --navbg: rgb(247 248 250 / 0.86);
-  --danger: #b42318;
-  --plate: #ffffff;
-  --plate-line: rgb(17 19 24 / 0.08);
-  --portrait-filter: grayscale(0.25) contrast(1.02) saturate(0.85);
-  --portrait-from: #d9dde4;
-  --portrait-to: #aeb4bf;
+  --hover: #eaeae3;
+  --line: #e2e2da;
+  --line-strong: #c9c9bf;
+  --ink: #16181d; /* 17:1 */
+  --muted: #5b6170; /* 5.9:1 */
+  --comment: #626876; /* 5.3:1 */
+  --kw: #b4235a;
+  --str: #3d7a17;
+  --fn: #0b6bb0;
+  --num: #975a00;
+  --accent: #a15c00; /* 5.0:1 */
+  --on-accent: #ffffff;
   color-scheme: light;
 }
 
 @theme {
-  --breakpoint-wide: 68.75rem; /* 1100px — desktop hero & navigation */
   --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-side: var(--side);
   --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-hover: var(--hover);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-navbg: var(--navbg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-comment: var(--comment);
+  --color-kw: var(--kw);
+  --color-str: var(--str);
+  --color-fn: var(--fn);
+  --color-num: var(--num);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
-  --color-plate: var(--plate);
-  --color-plate-line: var(--plate-line);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -90,15 +95,26 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Anchors land below the sticky chrome: 52px title bar on phones,
+       36px title + 38px tabs + 30px breadcrumb from 768px. */
+    scroll-padding-top: 52px;
+    /* Keep focused elements clear of the fixed status bar. */
+    scroll-padding-bottom: 44px;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 104px;
+      scroll-padding-bottom: 28px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -113,7 +129,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -133,13 +149,13 @@
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline-offset: 2px;
+    border-radius: 3px;
   }
 
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
 
   input,
@@ -150,95 +166,18 @@
   }
 }
 
-/* Site-wide horizontal rhythm: max 1440, margins clamp(20, 5vw, 80). */
-@utility container-site {
-  width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 80px);
-}
-
-/* The portrait sliced in five horizontal strata; --strata-gap opens the slits. */
-@utility mask-strata {
-  --strata-mask: repeating-linear-gradient(
-    to bottom,
-    #000 0,
-    #000 calc(20% - var(--strata-gap, 2px)),
-    transparent calc(20% - var(--strata-gap, 2px)),
-    transparent 20%
-  );
-  -webkit-mask-image: var(--strata-mask);
-  mask-image: var(--strata-mask);
-}
-
-/* ——— Hero intro (CSS so it starts on first paint, before hydration) ——— */
-@keyframes intro-portrait {
-  from {
+/* Block caret after the typed hero lead. */
+@keyframes caret-blink {
+  50% {
     opacity: 0;
-    transform: scale(1.04);
-    filter: blur(6px);
-  }
-}
-@keyframes intro-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-@keyframes intro-draw-x {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes intro-draw-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-@keyframes intro-pop {
-  from {
-    opacity: 0;
-    transform: scale(0);
-  }
-}
-@keyframes intro-slide {
-  from {
-    opacity: 0;
-    transform: translateX(-8px);
   }
 }
 
 @layer components {
+  /* The hero lead stays hidden until TypedLead starts typing it (JS on, motion allowed). */
   @media (prefers-reduced-motion: no-preference) {
-    .intro-portrait {
-      animation: intro-portrait 1.4s var(--ease-soft) backwards;
+    html.js [data-typing="pending"] {
+      visibility: hidden;
     }
-    .intro-rise {
-      animation: intro-rise 0.9s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-draw-x {
-      animation: intro-draw-x 0.9s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-draw-y {
-      animation: intro-draw-y 1.4s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-pop {
-      animation: intro-pop 0.5s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-    .intro-slide {
-      animation: intro-slide 0.7s var(--ease-soft) var(--intro-delay, 0ms) backwards;
-    }
-  }
-
-  /* One-time scroll reveal: opacity + 24px, 0.9s. Hidden only once JS opts in. */
-  [data-reveal="pending"],
-  [data-reveal="shown"] {
-    transition:
-      opacity 0.9s var(--ease-soft),
-      transform 0.9s var(--ease-soft);
-  }
-  [data-reveal="pending"] {
-    opacity: 0;
-    transform: translateY(24px);
   }
 }

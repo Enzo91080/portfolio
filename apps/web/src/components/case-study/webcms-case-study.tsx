@@ -1,237 +1,217 @@
-import type { WebcmsCaseStudy as WebcmsContent } from "@portfolio/content";
-import { Fragment, type CSSProperties } from "react";
+import type { SiteContent, WebcmsCaseStudy as WebcmsContent } from "@portfolio/content";
+import type { OutlineItem } from "@/components/ide/outline";
+import { StackLine } from "@/components/ide/stack-line";
 import { MediaFrame } from "@/components/primitives/media-frame";
-import { MetaList } from "@/components/primitives/mono-label";
-import { Reveal } from "@/components/primitives/reveal";
 import { cn } from "@/lib/utils";
+import { CASE_PADDING, CaseSection, H3, outlineItem } from "./case-section";
 
-const LABEL = "font-mono text-[12px] font-normal text-muted";
-const AUTO_GRID = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,var(--min)),1fr))]";
+type SkillGroups = SiteContent["skills"]["groups"];
+
+/** Section anchors, also used by the outline. */
+const IDS = {
+  context: "contexte",
+  role: "role",
+  features: "fonctionnalites",
+  architecture: "architecture",
+  problems: "problemes",
+  environment: "environnement",
+  learnings: "apports",
+} as const;
+
+export function webcmsOutline(study: WebcmsContent): OutlineItem[] {
+  return [
+    outlineItem(IDS.context, study.context.label, study.context.navLabel),
+    outlineItem(IDS.role, study.role.label, study.role.navLabel),
+    outlineItem(IDS.features, study.features.label, study.features.navLabel),
+    outlineItem(IDS.architecture, study.architecture.label, study.architecture.navLabel),
+    outlineItem(IDS.problems, study.problems.label, study.problems.navLabel),
+    outlineItem(IDS.environment, study.environment.label, study.environment.navLabel),
+    outlineItem(IDS.learnings, study.learnings.label, study.learnings.navLabel),
+  ];
+}
+
+type WebcmsCaseStudyProps = {
+  study: WebcmsContent;
+  counter: string;
+  skillGroups: SkillGroups;
+};
 
 /**
- * Professional case study: more institutional (4px radii, tables, index),
- * presentable without access to the private repository.
+ * Professional case study on the Créneo template, read as `projets/webcms.md`.
+ * Presentable without access to the private repository.
  */
-export function WebcmsCaseStudy({ study, tocLabel }: { study: WebcmsContent; tocLabel: string }) {
-  const sections = [
-    { id: "w1", navLabel: study.context.navLabel },
-    { id: "w2", navLabel: study.role.navLabel },
-    { id: "w3", navLabel: study.features.navLabel },
-    { id: "w4", navLabel: study.architecture.navLabel },
-    { id: "w5", navLabel: study.problems.navLabel },
-    { id: "w6", navLabel: study.environment.navLabel },
-    { id: "w7", navLabel: study.learnings.navLabel },
-  ];
-
+export function WebcmsCaseStudy({ study, counter, skillGroups }: WebcmsCaseStudyProps) {
   return (
     <>
-      <Hero study={study} />
-
-      <div className="container-site flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-12 pt-[clamp(80px,10vw,150px)]">
-        <nav aria-label={tocLabel} className="hidden flex-[1_1_200px] min-[860px]:block">
-          <ol className="sticky top-28 text-[14px] text-muted">
-            {sections.map((section, index) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`} className="flex gap-3.5 py-[7px]">
-                  <span className="font-mono text-[11px]">{String(index + 1).padStart(2, "0")}</span>
-                  {section.navLabel}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="grid min-w-0 flex-[4_1_560px] gap-[clamp(80px,10vw,140px)]">
-          <Context context={study.context} />
-          <Role role={study.role} />
-          <Features features={study.features} />
-          <Architecture architecture={study.architecture} />
-          <Problems problems={study.problems} />
-          <Environment environment={study.environment} />
-          <Learnings learnings={study.learnings} />
-        </div>
-      </div>
+      <Header study={study} counter={counter} />
+      <CaseSection id={IDS.context} label={study.context.label} title={study.context.title}>
+        <ul className="mt-9 grid gap-x-10 text-[15.5px] md:grid-cols-2">
+          {study.context.points.map((point) => (
+            <li key={point} className="border-line flex gap-3 border-t py-3.5">
+              <span aria-hidden="true" className="text-comment font-mono">
+                -
+              </span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </CaseSection>
+      <Role role={study.role} />
+      <Features features={study.features} />
+      <Architecture architecture={study.architecture} />
+      <Problems problems={study.problems} />
+      <CaseSection id={IDS.environment} label={study.environment.label}>
+        <p className="mt-6">
+          <StackLine
+            value={study.environment.items.join(" · ")}
+            groups={skillGroups}
+            className="text-[length:clamp(16px,1.6vw,20px)]"
+          />
+        </p>
+      </CaseSection>
+      <CaseSection id={IDS.learnings} label={study.learnings.label}>
+        <ul className="mt-8 grid gap-x-10 md:grid-cols-2">
+          {study.learnings.items.map((item) => (
+            <li key={item.title} className="border-line border-t py-[18px]">
+              <h3 className={H3}>{item.title}</h3>
+              <p className="text-muted mt-1.5 text-[15px]">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </CaseSection>
     </>
   );
 }
 
-function Hero({ study }: { study: WebcmsContent }) {
+function Header({ study, counter }: { study: WebcmsContent; counter: string }) {
   const rows = [...study.facts, study.confidentiality];
-  const last = rows.length - 1;
   return (
-    <section aria-labelledby="cs-title" className="container-site pt-[clamp(56px,8vw,112px)]">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-end gap-x-[clamp(32px,5vw,80px)] gap-y-12">
-        <div>
-          <MetaList accentFirst={study.number} items={study.meta} />
-          <h1
-            id="cs-title"
-            className="mt-5 font-display text-[length:clamp(64px,9vw,144px)] font-bold leading-[0.88] tracking-[-0.05em]"
-          >
-            {study.title}
-            <span className="mt-3.5 block text-[0.36em] font-medium tracking-[-0.025em] text-muted">
-              {study.subtitle}
-            </span>
-          </h1>
-          <p className="mt-8 max-w-[30ch] text-pretty font-display text-[length:clamp(20px,2vw,28px)] font-medium leading-[1.3] tracking-[-0.02em]">
-            {study.lead}
-          </p>
-        </div>
-        <dl className="text-[15px]">
-          {rows.map((row, index) => (
-            <div
-              key={row.term}
-              className={cn(
-                "grid grid-cols-[130px_1fr] gap-4 border-t py-3.5",
-                index === 0 ? "border-line-strong" : "border-line",
-                index === last && "border-b border-b-line",
-              )}
-            >
-              <dt className="pt-[3px] font-mono text-[11.5px] text-muted">{row.term}</dt>
-              <dd className="flex items-center gap-2">
-                {row === study.confidentiality ? (
-                  <span aria-hidden="true" className="size-[7px] shrink-0 rounded-full border border-accent" />
-                ) : null}
+    <header className={cn("border-line border-b", CASE_PADDING)}>
+      <div className="max-w-[1000px]">
+        <p className="text-comment flex flex-wrap items-baseline gap-x-4 gap-y-2 font-mono text-[12.5px]">
+          <span>{`// ${counter} ${study.number}`}</span>
+          <span>{study.meta.join(" · ")}</span>
+        </p>
+        <h1 className="mt-4 font-mono text-[length:clamp(56px,8vw,120px)] leading-[0.88] font-extrabold tracking-[-0.06em]">
+          {study.title}
+        </h1>
+        <p className="text-muted mt-3 font-mono text-[length:clamp(18px,1.8vw,24px)] font-medium">
+          {study.subtitle}
+        </p>
+        <p className="mt-7 max-w-[36ch] font-mono text-[length:clamp(20px,2vw,27px)] leading-[1.35] font-medium tracking-[-0.025em] text-pretty">
+          {study.lead}
+        </p>
+        <dl className="border-line mt-12 grid gap-6 border-y py-5 sm:grid-cols-2 lg:grid-cols-5">
+          {rows.map((row) => (
+            <div key={row.term}>
+              <dt className="text-comment font-mono text-[12px]">{row.term}</dt>
+              <dd
+                className={cn(
+                  "mt-1.5 text-[14.5px] leading-normal",
+                  row === study.confidentiality && "text-num",
+                )}
+              >
                 {row.value}
               </dd>
             </div>
           ))}
         </dl>
+        <MediaFrame
+          media={study.heroMedia}
+          sizes="(min-width: 1024px) 1000px, 100vw"
+          className="mt-12 aspect-[16/8] rounded-md"
+        />
       </div>
-      <MediaFrame
-        media={study.heroMedia}
-        sizes="(min-width: 1440px) 1280px, 92vw"
-        className="mt-[clamp(56px,7vw,96px)] aspect-[16/8] rounded-[4px]"
-      />
-    </section>
-  );
-}
-
-function Context({ context }: { context: WebcmsContent["context"] }) {
-  return (
-    <Reveal as="section" id="w1" aria-labelledby="w1-title" className="scroll-mt-24">
-      <div className={LABEL}>{context.label}</div>
-      <h2
-        id="w1-title"
-        className="mt-3.5 max-w-[24ch] text-balance font-display text-[length:clamp(28px,3.2vw,44px)] font-semibold leading-[1.12] tracking-[-0.035em]"
-      >
-        {context.title}
-      </h2>
-      <ul
-        className={cn(AUTO_GRID, "mt-9 gap-x-10 text-[15.5px]")}
-        style={{ "--min": "240px" } as CSSProperties}
-      >
-        {context.points.map((point) => (
-          <li key={point} className="border-t border-line py-3.5">
-            {point}
-          </li>
-        ))}
-      </ul>
-    </Reveal>
+    </header>
   );
 }
 
 function Role({ role }: { role: WebcmsContent["role"] }) {
   return (
-    <Reveal as="section" id="w2" aria-labelledby="w2-title" className="scroll-mt-24">
-      <h2 id="w2-title" className={LABEL}>
-        {role.label}
-      </h2>
-      <ul
-        className={cn(AUTO_GRID, "mt-6 gap-px border border-line bg-line")}
-        style={{ "--min": "160px" } as CSSProperties}
-      >
+    <CaseSection id={IDS.role} label={role.label}>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {role.items.map((item) => (
-          <li key={item.title} className="bg-bg p-5">
-            <div className="font-mono text-[11px] text-accent">{item.tag}</div>
-            <div className="mt-2 font-display text-[17px] font-semibold">{item.title}</div>
+          <li key={item.title} className="border-line bg-surface rounded-md border p-5">
+            <span className="text-kw font-mono text-[11.5px]">{item.tag}</span>
+            <p className="mt-2 font-mono text-[16px] font-bold tracking-[-0.02em]">{item.title}</p>
           </li>
         ))}
       </ul>
-    </Reveal>
+    </CaseSection>
   );
 }
 
 function Features({ features }: { features: WebcmsContent["features"] }) {
   return (
-    <Reveal as="section" id="w3" aria-labelledby="w3-title" className="scroll-mt-24">
-      <h2 id="w3-title" className={LABEL}>
-        {features.label}
-      </h2>
-      <ol className="mt-6 columns-[2_260px] gap-x-10 font-display text-[length:clamp(20px,1.8vw,24px)] font-medium tracking-[-0.015em]">
+    <CaseSection id={IDS.features} label={features.label}>
+      <ol className="mt-6 grid gap-x-10 md:grid-cols-2">
         {features.items.map((item, index) => (
-          <li key={item} className="flex break-inside-avoid items-baseline gap-4 border-t border-line py-3">
-            <span className="font-mono text-[11px] text-muted">{String.fromCharCode(97 + index)}</span>
+          <li
+            key={item}
+            className="border-line flex items-baseline gap-4 border-t py-3 font-mono text-[16px] font-medium"
+          >
+            <span aria-hidden="true" className="text-comment text-[12px]">
+              {String(index + 1).padStart(2, "0")}
+            </span>
             {item}
           </li>
         ))}
       </ol>
-      <div
-        className={cn(AUTO_GRID, "mt-10 gap-5")}
-        style={{ "--min": "280px" } as CSSProperties}
-      >
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
         {features.figures.map((figure) => (
-          <figure key={figure.caption}>
+          <figure key={figure.caption} className="m-0">
             <MediaFrame
               media={figure.media}
-              sizes="(min-width: 1100px) 33vw, 100vw"
-              className="aspect-[4/3] rounded-[4px]"
+              sizes="(min-width: 768px) 480px, 100vw"
+              className="aspect-[4/3] rounded-md"
             />
-            <figcaption className="mt-2.5 font-mono text-[11px] text-muted">{figure.caption}</figcaption>
+            <figcaption className="text-comment mt-2.5 font-mono text-[12px]">{`// ${figure.caption}`}</figcaption>
           </figure>
         ))}
       </div>
-    </Reveal>
+    </CaseSection>
   );
 }
 
 function Architecture({ architecture }: { architecture: WebcmsContent["architecture"] }) {
   return (
-    <Reveal as="section" id="w4" aria-labelledby="w4-title" className="scroll-mt-24">
-      <h2 id="w4-title" className={LABEL}>
-        {architecture.label}
-      </h2>
-      <div className="mt-6 rounded-[4px] border border-line bg-surface p-[clamp(24px,4vw,48px)]">
-        <ol
-          className={cn(AUTO_GRID, "gap-3 text-[14px]")}
-          style={{ "--min": "120px" } as CSSProperties}
-        >
-          {architecture.nodes.map((node, index) => {
-            const highlighted = index === architecture.highlighted;
-            return (
-              <li
-                key={node}
+    <CaseSection id={IDS.architecture} label={architecture.label}>
+      <ol className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[13.5px]">
+        {architecture.nodes.map((node, index) => {
+          const highlighted = index === architecture.highlighted;
+          return (
+            <li key={node} className="flex items-center gap-2">
+              {index > 0 ? (
+                <span aria-hidden="true" className="text-comment">
+                  →
+                </span>
+              ) : null}
+              <span
                 className={cn(
-                  "rounded-[4px] border p-4",
-                  highlighted ? "border-accent" : "border-line-strong",
+                  "bg-surface rounded-md border px-3.5 py-2.5",
+                  highlighted ? "border-fn text-fn font-medium" : "border-line",
                 )}
               >
-                <div className={cn("font-mono text-[10.5px]", highlighted ? "text-accent" : "text-muted")}>
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <div className="mt-1.5 font-display font-semibold">{node}</div>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="mt-5 max-w-[60ch] text-[14px] text-muted">{architecture.note}</p>
-      </div>
-    </Reveal>
+                {node}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="text-comment mt-5 max-w-[64ch] font-mono text-[12.5px]">{`// ${architecture.note}`}</p>
+    </CaseSection>
   );
 }
 
 function Problems({ problems }: { problems: WebcmsContent["problems"] }) {
-  const columns = { "--min": "220px" } as CSSProperties;
+  const row = "grid gap-x-8 gap-y-1.5 md:grid-cols-3";
   return (
-    <Reveal as="section" id="w5" aria-labelledby="w5-title" className="scroll-mt-24">
-      <h2 id="w5-title" className={LABEL}>
-        {problems.label}
-      </h2>
-      <div role="table" aria-labelledby="w5-title" className="mt-6">
-        <div role="rowgroup">
+    <CaseSection id={IDS.problems} label={problems.label}>
+      <div role="table" aria-labelledby={`${IDS.problems}-title`} className="mt-6">
+        <div role="rowgroup" className="max-md:sr-only">
           <div
             role="row"
-            className={cn(AUTO_GRID, "gap-x-8 gap-y-1 border-b border-line-strong py-2.5 font-mono text-[11px] text-muted")}
-            style={columns}
+            className={cn(row, "border-line text-comment border-b py-2.5 font-mono text-[12px]")}
           >
             {problems.headers.map((header) => (
               <span key={header} role="columnheader">
@@ -241,63 +221,28 @@ function Problems({ problems }: { problems: WebcmsContent["problems"] }) {
           </div>
         </div>
         <div role="rowgroup">
-          {problems.rows.map((row) => (
+          {problems.rows.map((item) => (
             <div
-              key={row.problem}
+              key={item.problem}
               role="row"
-              className={cn(AUTO_GRID, "gap-x-8 gap-y-2 border-b border-line py-5 text-[15px]")}
-              style={columns}
+              className={cn(row, "border-line border-b py-5 text-[15px]")}
             >
-              <span role="rowheader" className="font-display text-[17px] font-semibold">
-                {row.problem}
+              <span role="rowheader" className="font-mono text-[15px] font-bold">
+                {item.problem}
               </span>
               <span role="cell" className="text-muted">
-                {row.analysis}
+                {item.analysis}
               </span>
-              <span role="cell">{row.solution}</span>
+              <span role="cell">
+                <span aria-hidden="true" className="text-str font-mono">
+                  ✓{" "}
+                </span>
+                {item.solution}
+              </span>
             </div>
           ))}
         </div>
       </div>
-    </Reveal>
-  );
-}
-
-function Environment({ environment }: { environment: WebcmsContent["environment"] }) {
-  return (
-    <Reveal as="section" id="w6" aria-labelledby="w6-title" className="scroll-mt-24">
-      <h2 id="w6-title" className={LABEL}>
-        {environment.label}
-      </h2>
-      <p className="mt-5 font-display text-[length:clamp(22px,2.4vw,32px)] font-medium leading-[1.5] tracking-[-0.02em]">
-        {environment.items.map((item, index) => (
-          <Fragment key={item}>
-            {index > 0 ? <span className="text-muted"> / </span> : null}
-            {item}
-          </Fragment>
-        ))}
-      </p>
-    </Reveal>
-  );
-}
-
-function Learnings({ learnings }: { learnings: WebcmsContent["learnings"] }) {
-  return (
-    <Reveal as="section" id="w7" aria-labelledby="w7-title" className="scroll-mt-24">
-      <h2 id="w7-title" className={LABEL}>
-        {learnings.label}
-      </h2>
-      <div
-        className={cn(AUTO_GRID, "mt-6 gap-x-10")}
-        style={{ "--min": "240px" } as CSSProperties}
-      >
-        {learnings.items.map((item) => (
-          <div key={item.title} className="border-t border-line-strong py-[18px]">
-            <h3 className="font-display text-[19px] font-semibold">{item.title}</h3>
-            <p className="mt-1.5 text-[15px] text-muted">{item.body}</p>
-          </div>
-        ))}
-      </div>
-    </Reveal>
+    </CaseSection>
   );
 }

@@ -1,7 +1,6 @@
 import type { SiteContent } from "@portfolio/content";
 import type { Locale } from "@portfolio/contracts";
-import { AvailabilityDot } from "@/components/primitives/availability";
-import { cn } from "@/lib/utils";
+import { FileSection, SectionHeading } from "@/components/ide/file-section";
 import { ContactForm } from "./contact-form";
 
 type ContactSectionProps = {
@@ -10,75 +9,61 @@ type ContactSectionProps = {
   locale: Locale;
 };
 
-const DIVERGING_LINES = [
-  { top: "top-[18%]", rotate: "rotate-[4deg]" },
-  { top: "top-[26%]", rotate: "rotate-[2deg]" },
-  { top: "top-[34%]", rotate: "" },
-];
+const channelClass =
+  "border-line hover:text-accent flex h-14 items-center justify-between gap-4 border-b font-mono text-[15px] font-medium";
 
-/** A worked ending: surface background, three converging hairlines, oversized question. */
+/** contact.sh: direct channels on one side, the form as a terminal session on the other. */
 export function ContactSection({ contact, email, locale }: ContactSectionProps) {
-  const lastChannel = contact.channels.length - 1;
-
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="relative mt-[clamp(40px,6vw,80px)] overflow-hidden border-t border-line bg-surface"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {DIVERGING_LINES.map((line) => (
-          <div
-            key={line.top}
-            className={cn(
-              "absolute left-0 right-1/2 h-px origin-right bg-linear-to-r from-transparent to-line-strong",
-              line.top,
-              line.rotate,
-            )}
-          />
-        ))}
-      </div>
+    <FileSection id="contact" firstLine={249} labelledBy="contact-title">
+      <div className="max-w-[960px]">
+        <SectionHeading id="contact-title" comment={contact.label} title={contact.title} />
 
-      <div className="container-site relative pt-[clamp(72px,10vw,150px)]">
-        <div className="font-mono text-[12px] text-muted">{contact.label}</div>
-        <h2
-          id="contact-title"
-          className="mt-5 max-w-[15ch] text-balance font-display text-[length:clamp(44px,7vw,112px)] font-bold leading-[0.95] tracking-[-0.05em]"
-        >
-          {contact.title}
-        </h2>
-
-        <div className="mt-[clamp(56px,7vw,96px)] flex flex-wrap gap-x-[clamp(32px,6vw,112px)] gap-y-14">
-          <div className="flex flex-[1_1_260px] flex-col">
-            <a
-              href={`mailto:${email}`}
-              className="break-words pb-6 pt-1 font-display text-[length:clamp(20px,2vw,28px)] font-semibold tracking-[-0.02em]"
-            >
-              {email}
-            </a>
-            {contact.channels.map((channel, index) => (
-              <a
-                key={channel.label}
-                href={channel.href}
-                download={channel.kind === "download" || undefined}
-                className={cn(
-                  "flex justify-between border-t border-line-strong py-4 text-[16px]",
-                  index === lastChannel && "border-b",
-                )}
-              >
-                <span>{channel.label}</span>
-                <span aria-hidden="true">{channel.kind === "download" ? "↓" : "↗"}</span>
-              </a>
-            ))}
-            <div className="mt-5 flex items-center gap-2.5 font-mono text-[12px] text-muted">
-              <AvailabilityDot />
-              {contact.responseTime}
-            </div>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div>
+            <ul className="border-line border-t">
+              <li>
+                <a href={`mailto:${email}`} className={channelClass}>
+                  <span className="min-w-0 break-all">{email}</span>
+                  <span aria-hidden="true" className="text-comment text-[12px]">
+                    @
+                  </span>
+                </a>
+              </li>
+              {contact.channels.map((channel) => (
+                <li key={channel.label}>
+                  <a
+                    href={channel.href}
+                    download={channel.kind === "download" || undefined}
+                    className={channelClass}
+                  >
+                    {channel.label}
+                    <span aria-hidden="true" className="text-comment text-[12px]">
+                      {channel.kind === "download" ? "↓" : "↗"}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-comment mt-5 font-mono text-[13px]">{`// ${contact.responseTime}`}</p>
           </div>
 
-          <ContactForm copy={contact.form} locale={locale} className="flex-[2_1_420px]" />
+          <div className="border-line bg-surface overflow-hidden rounded-md border">
+            <div className="border-line text-muted flex h-[34px] items-center justify-between border-b px-3 font-mono text-[12px]">
+              <span className="text-ink flex items-center gap-2">
+                <span aria-hidden="true" className="text-str text-[10px] font-bold">
+                  sh
+                </span>
+                contact.sh
+              </span>
+              <span aria-hidden="true">terminal</span>
+            </div>
+            <div className="px-[22px] pt-5 pb-6">
+              <ContactForm copy={contact.form} locale={locale} />
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </FileSection>
   );
 }

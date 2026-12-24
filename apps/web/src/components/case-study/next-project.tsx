@@ -1,38 +1,39 @@
 import type { ProjectSlug } from "@portfolio/content";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { caseStudyFiles, filePath } from "@/lib/ide-files";
 
 type NextProjectProps = {
-  label: string;
+  /** Accessible name of the navigation landmark. */
+  navLabel: string;
+  backLabel: string;
+  nextLabel: string;
   next: { slug: ProjectSlug; title: string };
 };
 
-/** Full-width hand-off to the next case study. Créneo keeps its display weight everywhere. */
-export function NextProject({ label, next }: NextProjectProps) {
+/** End of a case study: back to the projects folder, or open the next file. */
+export function NextProject({ navLabel, backLabel, nextLabel, next }: NextProjectProps) {
   return (
-    <Link
-      href={{ pathname: "/projets/[slug]", params: { slug: next.slug } }}
-      className="mt-[clamp(96px,12vw,180px)] block border-t border-line-strong transition-colors hover:bg-surface"
+    <nav
+      aria-label={navLabel}
+      className="flex flex-wrap items-center justify-between gap-6 px-5 py-10 md:px-8 md:py-12 lg:py-14 lg:pr-14 lg:pl-28"
     >
-      <div className="container-site flex flex-wrap items-end justify-between gap-4 py-[clamp(48px,6vw,88px)]">
-        <div>
-          <div className="font-mono text-[12px] text-muted">{label}</div>
-          <div
-            className={cn(
-              "mt-3 font-display text-[length:clamp(48px,8vw,128px)] leading-[0.9]",
-              next.slug === "creneo" ? "font-extrabold tracking-[-0.06em]" : "font-bold tracking-[-0.05em]",
-            )}
-          >
-            {next.title}
-          </div>
-        </div>
-        <span
-          aria-hidden="true"
-          className="font-display text-[length:clamp(40px,6vw,96px)] leading-none text-accent"
-        >
-          →
+      <Button asChild variant="outline">
+        <Link href={{ pathname: "/", hash: "projets" }}>
+          <span aria-hidden="true">←</span> {backLabel}
+        </Link>
+      </Button>
+      <Link
+        href={{ pathname: "/projets/[slug]", params: { slug: next.slug } }}
+        className="group flex flex-col gap-1.5"
+      >
+        <span className="text-comment font-mono text-[12.5px]">
+          {nextLabel} <span aria-hidden="true">→</span> {filePath(caseStudyFiles[next.slug])}
         </span>
-      </div>
-    </Link>
+        <span className="group-hover:text-accent font-mono text-[length:clamp(36px,5vw,72px)] leading-[0.95] font-extrabold tracking-[-0.06em] transition-colors">
+          {next.title}
+        </span>
+      </Link>
+    </nav>
   );
 }
