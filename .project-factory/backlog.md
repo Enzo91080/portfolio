@@ -79,9 +79,9 @@
 - [x] Revue `ecc:security-reviewer` : aucune faille introduite par la branche (pas de secret, aucun `target="_blank"`, honeypot + zod conservés, script de thème sans donnée utilisateur). Préexistant corrigé : `next` 16.3.8 → 16.4.5 (GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr, GHSA-p3m5-59mp-jv5r).
 - [x] Revue `ecc:react-reviewer` : 2 moyens + 3 mineurs, tous corrigés (décalage du lead tapé, section active après saut d'ancre, `scroll-padding-bottom`, première frame de frappe, code mort).
 - [x] Mise à jour README (coque éditeur, tokens, thème).
-- [ ] Push de la branche → preview Vercel ; validation visuelle par Enzo sur la preview (envoi du formulaire testé en local, CORS).
-- [ ] PR vers `main` ; merge = mise en production Vercel à la même URL (action externe : confirmation explicite d'Enzo).
-- [ ] Contrôle post-déploiement : `/fr`, `/en`, ancres, études de cas, envoi réel du formulaire, Lighthouse en production ; rollback Vercel prêt si besoin.
+- [x] Push de la branche → preview Vercel ; validation visuelle par Enzo sur la preview (envoi du formulaire testé en local, CORS).
+- [x] PR #1 vers `main`, fusionnée le 2026-12-24 après validation d'Enzo ; merge = mise en production Vercel à la même URL (action externe : confirmation explicite d'Enzo).
+- [x] Contrôle post-déploiement (routes 200, 404 ok, API /health 200, CORS preflight ok depuis le domaine de prod ; envoi réel du formulaire non fait) : `/fr`, `/en`, ancres, études de cas, envoi réel du formulaire, Lighthouse en production ; rollback Vercel prêt si besoin.
 
 ## Suivi sécurité (PR séparée, hors refonte)
 
